@@ -1,0 +1,74 @@
+[
+  {
+    "icon": "video",
+    "title": "Video production",
+    "description": "Commercials, brand films and social content, scripted and shot to look like cinema.",
+    "includes": [
+      "Concept and script",
+      "Cinema camera crew",
+      "Lighting",
+      "Sound recording"
+    ],
+    "good_for": "Brands, restaurants, hotels, product launches."
+  },
+  {
+    "icon": "photo",
+    "title": "Photography",
+    "description": "Portraits, fashion, events and products, lit in the studio or on location.",
+    "includes": [
+      "Studio or location",
+      "Lighting setup",
+      "Retouching",
+      "Online gallery"
+    ],
+    "good_for": "Fashion labels, couples, events, small businesses."
+  },
+  {
+    "icon": "drone",
+    "title": "Drone filming",
+    "description": "Smooth aerial shots of venues, landscapes, events and property.",
+    "includes": [
+      "4K aerial footage",
+      "Licensed pilot",
+      "Location scouting",
+      "Aerial photos"
+    ],
+    "good_for": "Hotels, real estate, weddings, tourism films."
+  },
+  {
+    "icon": "music",
+    "title": "Music videos",
+    "description": "Performance and story videos built around the track and the artist.",
+    "includes": [
+      "Treatment and storyboard",
+      "Set and styling",
+      "Performance shoot",
+      "Colour grade"
+    ],
+    "good_for": "Artists, bands and labels."
+  },
+  {
+    "icon": "doc",
+    "title": "Documentary",
+    "description": "Real people and places, told honestly, from short pieces to longer films.",
+    "includes": [
+      "Research and interviews",
+      "Small crew filming",
+      "Archive and B-roll",
+      "Subtitles"
+    ],
+    "good_for": "NGOs, culture, travel and personal stories."
+  },
+  {
+    "icon": "post",
+    "title": "Post-production",
+    "description": "Editing, colour grading, sound design and motion titles for your footage or ours.",
+    "includes": [
+      "Story edit",
+      "Colour grading",
+      "Sound mix",
+      "Titles and graphics"
+    ],
+    "good_for": "Anyone with footage that needs finishing."
+  }
+]

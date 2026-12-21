@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Flux",
+    "kind": "Commercial",
+    "year": "2026",
+    "description": "A 30-second product film with hard light and fast cuts.",
+    "poster": "",
+    "video": ""
+  },
+  {
+    "title": "Echo",
+    "kind": "Music video",
+    "year": "2026",
+    "description": "A performance video shot in one night on a lit stage.",
+    "poster": "",
+    "video": ""
+  },
+  {
+    "title": "Wild",
+    "kind": "Documentary",
+    "year": "2025",
+    "description": "A short film following farmers through one harvest season.",
+    "poster": "",
+    "video": ""
+  },
+  {
+    "title": "Ember",
+    "kind": "Fashion shoot",
+    "year": "2025",
+    "description": "A studio lookbook for a local clothing label.",
+    "poster": "",
+    "video": ""
+  },
+  {
+    "title": "Horizon",
+    "kind": "Aerial film",
+    "year": "2025",
+    "description": "Sunrise drone footage along the southern coast.",
+    "poster": "",
+    "video": ""
+  }
+]

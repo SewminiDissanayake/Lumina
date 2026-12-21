@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Wedding",
+    "for": "Your full day, ceremony to last dance",
+    "includes": [
+      "Photo and film coverage",
+      "Highlight film",
+      "Edited photo gallery",
+      "Drone shots where allowed"
+    ],
+    "price": "",
+    "featured": true
+  },
+  {
+    "name": "Event",
+    "for": "Launches, concerts and celebrations",
+    "includes": [
+      "Photo and video coverage",
+      "Same-week highlight reel",
+      "Edited photo gallery"
+    ],
+    "price": "",
+    "featured": false
+  },
+  {
+    "name": "Commercial",
+    "for": "Brands, products and campaigns",
+    "includes": [
+      "Concept and shot list",
+      "Studio or location shoot",
+      "Edited film and stills for social"
+    ],
+    "price": "",
+    "featured": false
+  },
+  {
+    "name": "Drone",
+    "for": "Hotels, land, events and tourism",
+    "includes": [
+      "Licensed drone pilot",
+      "4K aerial footage",
+      "Edited aerial film"
+    ],
+    "price": "",
+    "featured": false
+  }
+]

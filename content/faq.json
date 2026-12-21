@@ -1,0 +1,29 @@
+{
+  "sample_answers": true,
+  "questions": [
+    {
+      "question": "How soon will we get our photos and film?",
+      "answer": "Edited photos usually arrive within two to three weeks, and the full film within four to six. A short preview comes sooner."
+    },
+    {
+      "question": "Do you travel for shoots?",
+      "answer": "Yes. We shoot all over Sri Lanka. Travel and stay costs are added for shoots far from our base."
+    },
+    {
+      "question": "Can you fly a drone anywhere?",
+      "answer": "Not everywhere. Some places, like airports, military areas and some heritage sites, need permission or are no-fly zones. We check and arrange this before the shoot."
+    },
+    {
+      "question": "How many edited photos do we get?",
+      "answer": "It depends on the package and the length of the day. We agree on this up front, so there are no surprises."
+    },
+    {
+      "question": "How do we book a date?",
+      "answer": "Send us a message with your date and idea. A date is held once the advance payment is made."
+    },
+    {
+      "question": "Can we change a package?",
+      "answer": "Of course. Every package can be shaped around what you need. Tell us your plan and budget and we will suggest the best mix."
+    }
+  ]
+}
