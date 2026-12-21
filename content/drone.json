@@ -1,26 +1,85 @@
 [
   {
-    "place": "Kandy",
+    "place": "Jaffna",
+    "location": "9.66, 80.02",
+    "about": "Palmyra coastline and the old fort",
     "video": "",
     "poster": ""
   },
   {
-    "place": "Ella",
+    "place": "Anuradhapura",
+    "location": "8.31, 80.4",
+    "about": "Ancient stupas from above",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Trincomalee",
+    "location": "8.56, 81.19",
+    "about": "Natural harbour and white beaches",
     "video": "",
     "poster": ""
   },
   {
     "place": "Sigiriya",
+    "location": "7.96, 80.76",
+    "about": "The rock fortress at sunrise",
     "video": "",
     "poster": ""
   },
   {
-    "place": "Galle",
+    "place": "Batticaloa",
+    "location": "7.72, 81.68",
+    "about": "Lagoons and the lighthouse",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Kandy",
+    "location": "7.29, 80.64",
+    "about": "The lake, the hills and the city",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Aluvihare",
+    "location": "7.4983, 80.6206",
+    "about": "The rock temple caves near Matale",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Negombo",
+    "location": "7.21, 79.86",
+    "about": "Lagoon boats and the west coast",
     "video": "",
     "poster": ""
   },
   {
     "place": "Colombo",
+    "location": "6.93, 79.88",
+    "about": "City skyline and the ocean front",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Ella",
+    "location": "6.87, 81.05",
+    "about": "Tea country and the Nine Arch Bridge",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Galle",
+    "location": "6.07, 80.23",
+    "about": "The fort walls and the lighthouse",
+    "video": "",
+    "poster": ""
+  },
+  {
+    "place": "Matara",
+    "location": "5.96, 80.55",
+    "about": "Southern beaches and surf",
     "video": "",
     "poster": ""
   }

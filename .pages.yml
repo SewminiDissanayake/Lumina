@@ -182,21 +182,31 @@ content:
       - { name: lens, label: Lens, type: string }
       - { name: settings, label: Camera settings, description: "Example: f/2.0  1/800s  ISO 100", type: string }
 
-  # ---------- Drone footage ----------
+  # ---------- Drone places ----------
   - name: drone
-    label: Drone footage
+    label: Drone places and footage
+    description: Every place here becomes a pin on the map and on the 3D island. Add, remove or reorder freely.
     type: file
     path: content/drone.json
     list: true
     fields:
       - name: place
-        label: Place on the map
-        type: select
-        options:
-          values: [Jaffna, Anuradhapura, Trincomalee, Sigiriya, Batticaloa, Kandy, Negombo, Colombo, Ella, Galle, Matara]
+        label: Place name
+        description: "Short name shown on the pin. Example: Aluvihare"
+        type: string
+        required: true
+      - name: location
+        label: Map location
+        description: "In Google Maps, right-click the place and click the numbers at the top to copy them, then paste here. Example: 7.4983, 80.6206 (must be in Sri Lanka)"
+        type: string
+        required: true
+      - name: about
+        label: Short description
+        description: "Example: The rock temple caves near Matale"
+        type: string
       - name: video
         label: Video
-        description: "Paste a YouTube link (best), or the path of an uploaded mp4 like media/kandy.mp4"
+        description: "Paste a YouTube link (best), or the path of an uploaded mp4 like media/aluvihare.mp4"
         type: string
       - name: poster
         label: Cover image

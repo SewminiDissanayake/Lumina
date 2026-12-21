@@ -976,7 +976,10 @@ $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 const X=lon=>(lon-79.55)*200,Y=lat=>(9.95-lat)*200;
 const COAST=[[80.23,9.83],[80.45,9.6],[80.6,9.35],[80.85,9.0],[81.05,8.75],[81.22,8.55],[81.35,8.3],[81.55,8.0],[81.72,7.75],[81.82,7.45],[81.87,7.1],[81.88,6.8],[81.8,6.5],[81.65,6.35],[81.4,6.2],[81.1,6.08],[80.8,5.95],[80.55,5.92],[80.35,5.98],[80.2,6.05],[80.07,6.25],[79.98,6.5],[79.9,6.85],[79.83,7.1],[79.8,7.4],[79.79,7.7],[79.82,8.0],[79.78,8.25],[79.88,8.55],[79.95,8.85],[80.05,9.1],[79.95,9.3],[79.9,9.5],[79.95,9.7],[80.1,9.8]].map(([a,b])=>[X(a),Y(b)]);
 const smooth=p=>{let d=`M${p[0]}`;const n=p.length;for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6]} ${[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]} ${c}`}return d+'Z'};
-const CITIES=[['Jaffna',80.02,9.66,'Palmyra coastline and the old fort'],['Anuradhapura',80.40,8.31,'Ancient stupas from above'],['Trincomalee',81.19,8.56,'Natural harbour and white beaches'],['Sigiriya',80.76,7.96,'The rock fortress at sunrise'],['Batticaloa',81.68,7.72,'Lagoons and the lighthouse'],['Kandy',80.64,7.29,'The lake, the hills and the city'],['Negombo',79.86,7.21,'Lagoon boats and the west coast'],['Colombo',79.88,6.93,'City skyline and the ocean front'],['Ella',81.05,6.87,'Tea country and the Nine Arch Bridge'],['Galle',80.23,6.07,'The fort walls and the lighthouse'],['Matara',80.55,5.96,'Southern beaches and surf']].map(([n,lo,la,i])=>({n,x:X(lo),y:Y(la),i}));
+/* Places come from content/drone.json: place, location ('lat, lon' copied from Google Maps), about. */
+const geo=t=>{const m=String(t||'').match(/-?\d+(?:\.\d+)?/g);if(!m||m.length<2)return null;let a=+m[0],b=+m[1];if(a>b)[a,b]=[b,a];return(a>5.8&&a<9.9&&b>79.5&&b<82)?[b,a]:null};
+const PLACE_SRC=(C.drone||[]).map(d=>{const g=d&&d.place&&geo(d.location);return g&&[d.place.trim(),g[0],g[1],d.about||'']}).filter(Boolean);
+const CITIES=(PLACE_SRC.length?PLACE_SRC:[['Jaffna', 80.02, 9.66, 'Palmyra coastline and the old fort'], ['Anuradhapura', 80.4, 8.31, 'Ancient stupas from above'], ['Trincomalee', 81.19, 8.56, 'Natural harbour and white beaches'], ['Sigiriya', 80.76, 7.96, 'The rock fortress at sunrise'], ['Batticaloa', 81.68, 7.72, 'Lagoons and the lighthouse'], ['Kandy', 80.64, 7.29, 'The lake, the hills and the city'], ['Aluvihare', 80.6206, 7.4983, 'The rock temple caves near Matale'], ['Negombo', 79.86, 7.21, 'Lagoon boats and the west coast'], ['Colombo', 79.88, 6.93, 'City skyline and the ocean front'], ['Ella', 81.05, 6.87, 'Tea country and the Nine Arch Bridge'], ['Galle', 80.23, 6.07, 'The fort walls and the lighthouse'], ['Matara', 80.55, 5.96, 'Southern beaches and surf']]).map(([n,lo,la,i])=>({n,x:X(lo),y:Y(la),i}));
 /* EDIT: his drone footage for each place. video = an .mp4 path (e.g. 'drone/kandy.mp4') or a YouTube link; poster = optional image.
    Places with no video show a "coming soon" card. YouTube plays on the live site, not inside the Claude preview. */
 const DRONE_FILMS=C.drone?Object.fromEntries(C.drone.filter(d=>d&&d.place).map(d=>[d.place,{video:md(d.video),poster:md(d.poster)}])):{
@@ -997,10 +1000,10 @@ lk.innerHTML=`<defs><pattern id="grid" width="14" height="14" patternUnits="user
 <g id="dr"><ellipse cx="0" cy="34" rx="30" ry="8" fill="#000" opacity=".25"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M-22 -22L22 22M22 -22L-22 22"/></g>
  <rect x="-12" y="-9" width="24" height="18" rx="6" fill="#fff"/><circle cx="0" cy="5" r="4" fill="#e3142c"/>
  ${[[-22,-22],[22,-22],[-22,22],[22,22]].map(([a,b])=>`<g transform="translate(${a} ${b})"><g class="rotor"><ellipse rx="15" ry="3" fill="rgba(255,255,255,.85)"/></g><circle r="4" fill="#fff"/></g>`).join('')}</g>`;
-$('pins').innerHTML=CITIES.map((c,i)=>{const w=c.n.length*8.6+30,left=c.x>380||c.n==='Galle',tx=left?c.x-w-8:c.x+8;
+$('pins').innerHTML=CITIES.map((c,i)=>{const w=c.n.length*8.6+30,left=c.x>380||c.y>760,tx=left?c.x-w-8:c.x+8;
  return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="Fly to ${c.n}"><rect x="${tx}" y="${c.y-15}" width="${w}" height="30" rx="15"/><circle cx="${left?tx+w-15:tx+15}" cy="${c.y}" r="5" fill="#d4a24c"/><text x="${left?tx+12:tx+27}" y="${c.y+5}">${c.n}</text></g>`}).join('');
 $('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
-let cur=CITIES.findIndex(c=>c.n==='Colombo'),flying=false,pos={x:CITIES[cur].x,y:CITIES[cur].y};
+let cur=Math.max(0,CITIES.findIndex(c=>c.n==='Colombo')),flying=false,pos={x:CITIES[cur].x,y:CITIES[cur].y};
 $('city').value=cur;
 const dr=$('dr'),place=(x,y,a,s=1)=>dr.setAttribute('transform',`translate(${x} ${y}) rotate(${a}) scale(${s})`);
 const mark=()=>document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===cur));
