@@ -1,0 +1,268 @@
+# Pages CMS admin for the Lumina Production website
+# Open https://app.pagescms.org, sign in, and pick this repository.
+
+media:
+  input: media
+  output: media
+  extensions: [jpg, jpeg, png, webp, mp4, webm]
+
+content:
+  # ---------- Contact and social ----------
+  - name: settings
+    label: Contact and social links
+    type: file
+    path: content/settings.json
+    fields:
+      - name: whatsapp
+        label: WhatsApp number
+        description: "Country code, no + or spaces. Example: 94771234567"
+        type: string
+      - name: phone
+        label: Phone (as shown on the site)
+        description: "Example: +94 77 123 4567"
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: instagram
+        label: Instagram username
+        description: "Only the username. Example: lumina.production"
+        type: string
+      - name: facebook
+        label: Facebook page link
+        description: "Full link, starting with https://"
+        type: string
+      - name: youtube
+        label: YouTube channel link
+        description: "Full link, starting with https://"
+        type: string
+      - name: tiktok
+        label: TikTok username
+        description: "Only the username, without @"
+        type: string
+      - name: hours
+        label: Opening hours
+        description: "Example: Mon to Sat, 9am to 6pm"
+        type: string
+
+  # ---------- Hero and About ----------
+  - name: home
+    label: Hero and About text
+    type: file
+    path: content/home.json
+    fields:
+      - name: hero_title_line_1
+        label: Hero headline, line 1
+        type: string
+      - name: hero_title_line_2
+        label: Hero headline, line 2
+        type: string
+      - name: hero_intro
+        label: Hero intro sentence
+        type: text
+      - name: about_heading
+        label: About heading
+        description: Also shown on the card in the hero.
+        type: string
+      - name: about_paragraphs
+        label: About paragraphs
+        type: text
+        list: true
+      - name: about_closing
+        label: About closing line
+        description: Also shown on the card in the hero.
+        type: string
+      - name: goal_heading
+        label: Main goal heading
+        type: string
+      - name: goal_paragraphs
+        label: Main goal paragraphs
+        type: text
+        list: true
+      - name: pillars
+        label: Motto cards
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: word, label: Big word, type: string }
+          - { name: rest, label: Small words, type: string }
+
+  # ---------- Services ----------
+  - name: services
+    label: Services
+    type: file
+    path: content/services.json
+    list: true
+    fields:
+      - name: title
+        label: Service name
+        type: string
+        required: true
+      - name: icon
+        label: Icon
+        type: select
+        options:
+          values:
+            - { value: video, label: Video camera }
+            - { value: photo, label: Photo camera }
+            - { value: drone, label: Drone }
+            - { value: music, label: Music }
+            - { value: doc, label: Documentary }
+            - { value: post, label: Editing }
+      - name: description
+        label: Short description
+        type: text
+      - name: includes
+        label: What's included
+        type: string
+        list: true
+      - name: good_for
+        label: Good for
+        type: string
+
+  # ---------- Films (cinema) ----------
+  - name: films
+    label: Films (cinema)
+    type: file
+    path: content/films.json
+    list: true
+    fields:
+      - name: title
+        label: Film title
+        type: string
+        required: true
+      - name: kind
+        label: Type
+        description: "Example: Commercial, Music video, Wedding film"
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: description
+        label: One-line description
+        type: text
+      - name: poster
+        label: Poster image
+        type: image
+      - name: video
+        label: Video
+        description: "Paste a YouTube link (best), or the path of an uploaded mp4 like media/film.mp4"
+        type: string
+
+  # ---------- Photography ----------
+  - name: photos
+    label: Photography
+    type: file
+    path: content/photos.json
+    list: true
+    fields:
+      - name: image
+        label: Photo
+        type: image
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Weddings, Portraits, Fashion, Events, Products]
+      - name: alt
+        label: What the photo shows
+        description: For blind visitors and Google. Example, "A couple holding hands at sunset"
+        type: string
+      - name: description
+        label: Story behind the photo
+        type: text
+      - { name: client, label: Client, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: date, label: Date, description: "Example: March 2026", type: string }
+      - { name: camera, label: Camera, type: string }
+      - { name: lens, label: Lens, type: string }
+      - { name: settings, label: Camera settings, description: "Example: f/2.0  1/800s  ISO 100", type: string }
+
+  # ---------- Drone footage ----------
+  - name: drone
+    label: Drone footage
+    type: file
+    path: content/drone.json
+    list: true
+    fields:
+      - name: place
+        label: Place on the map
+        type: select
+        options:
+          values: [Jaffna, Anuradhapura, Trincomalee, Sigiriya, Batticaloa, Kandy, Negombo, Colombo, Ella, Galle, Matara]
+      - name: video
+        label: Video
+        description: "Paste a YouTube link (best), or the path of an uploaded mp4 like media/kandy.mp4"
+        type: string
+      - name: poster
+        label: Cover image
+        type: image
+
+  # ---------- Packages ----------
+  - name: packages
+    label: Packages
+    type: file
+    path: content/packages.json
+    list: true
+    fields:
+      - { name: name, label: Package name, type: string, required: true }
+      - { name: for, label: Who it's for, type: string }
+      - { name: includes, label: What's included, type: string, list: true }
+      - name: price
+        label: Price
+        description: "Example: From Rs. 150,000. Leave empty to show 'Price on request'"
+        type: string
+      - { name: featured, label: Highlight as "Most booked", type: boolean }
+
+  # ---------- FAQ ----------
+  - name: faq
+    label: FAQ
+    type: file
+    path: content/faq.json
+    fields:
+      - name: sample_answers
+        label: Show "sample answers" note
+        description: Turn off once the answers are checked.
+        type: boolean
+      - name: questions
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+
+  # ---------- Reviews ----------
+  - name: reviews
+    label: Client reviews
+    description: Only real words from real clients, with their permission. The section stays hidden while this is empty.
+    type: file
+    path: content/reviews.json
+    list: true
+    fields:
+      - { name: quote, label: What they said, type: text, required: true }
+      - { name: name, label: Client name, type: string }
+      - { name: role, label: Shoot, description: "Example: Wedding, Kandy", type: string }
+
+  # ---------- Behind the scenes ----------
+  - name: bts
+    label: Behind the scenes
+    type: file
+    path: content/bts.json
+    fields:
+      - name: reel
+        label: Reel
+        description: "Paste a YouTube link (best), or the path of an uploaded mp4"
+        type: string
+      - name: photos
+        label: Photos
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+          - { name: alt, label: What the photo shows, type: string }
