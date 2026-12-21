@@ -1,5 +1,319 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Lumina admin</title><meta http-equiv="refresh" content="0;url=https://app.pagescms.org">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0506;color:#f5ede3;font:16px system-ui,sans-serif}a{color:#e8c071}</style></head>
-<body><p>Opening the Lumina editor… <a href="https://app.pagescms.org">Open it here</a> if nothing happens.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lumina admin</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cinzel:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0506;--bg2:#160a0c;--bg3:#21100f;--ink:#f5ede3;--mute:#b8a398;--line:rgba(232,192,113,.16);--gold:#d4a24c;--hot:#e8c071;--bad:#ff8a7a;--ok:#9fd8a3}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.serif{font-family:Cinzel,serif}.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;transition:border-color 150ms ease-out,transform 100ms ease-out}
+.btn:hover{border-color:var(--hot)}.btn:active{transform:scale(.97)}
+.btn.gold{border:0;color:#1a0b0d;background:linear-gradient(135deg,#f6dc96,#d4a24c 50%,#a8772a)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.field{display:block;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);transition:border-color 150ms ease-out}
+.field:hover{border-color:rgba(232,192,113,.35)}.field:focus{border-color:var(--hot);outline:none}
+textarea.field{min-height:90px;resize:vertical}
+label.l{display:block;font-weight:600;margin-bottom:6px}
+.hint{display:block;color:var(--mute);font-size:13px;margin:-2px 0 8px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:min(460px,100%);padding:32px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+/* app */
+#app{display:none;min-height:100vh;grid-template-columns:260px minmax(0,1fr)}
+#app.on{display:grid}
+aside{border-right:1px solid var(--line);background:var(--bg2);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.brand img{width:34px;height:34px;object-fit:contain}
+.nav{display:grid;gap:2px}
+.nav button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:0;background:transparent;cursor:pointer;color:var(--mute)}
+.nav button:hover{background:var(--bg3);color:var(--ink)}
+.nav button[aria-current=page]{background:var(--bg3);color:var(--hot);font-weight:600}
+main{padding:28px clamp(16px,4vw,48px) 120px;max-width:900px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+h1{font-family:Cinzel,serif;font-weight:600;font-size:30px;margin:0}
+.fg{margin-bottom:18px}
+.item{border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:12px}
+.item>header{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+.item>header .t{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>.body{padding:4px 16px 14px;border-top:1px solid var(--line)}
+.item.closed>.body{display:none}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.row .btn{margin-top:4px}.row .field{flex:1}
+.img{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.img .pv{width:120px;height:84px;border-radius:10px;border:1px solid var(--line);background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--gold)}
+.bar{position:fixed;left:260px;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(22,10,12,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+#msg{font-size:14px;color:var(--mute)}#msg.ok{color:var(--ok)}#msg.bad{color:var(--bad)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.menuBtn{display:none}
+@media (max-width:820px){
+  #app.on{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:20;transform:translateX(-100%);transition:transform 200ms cubic-bezier(.16,1,.3,1)}
+  aside.open{transform:none}
+  .bar{left:0}.menuBtn{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <form id="loginForm" class="card" novalidate>
+    <div class="brand" style="padding:0 0 14px"><img src="../logo-mark.png" alt=""><span class="serif" style="font-size:20px;letter-spacing:.18em">LUMINA</span></div>
+    <h1 style="font-size:24px;margin-bottom:6px">Website editor</h1>
+    <p style="color:var(--mute);margin:0 0 20px">Paste your GitHub access token to edit the site. It stays only in this browser.</p>
+    <label class="l" for="tok">GitHub token</label>
+    <input id="tok" class="field mono" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <label class="switch" style="margin:12px 0 18px"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
+    <button class="btn gold" style="width:100%" type="submit" id="loginBtn">Open editor</button>
+    <div class="err" id="loginErr" role="alert"></div>
+    <p class="hint" style="margin-top:14px">Don't have a token? See ADMIN-SETUP.md in the project, or ask Sew.</p>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app">
+  <aside id="side" aria-label="Sections">
+    <div class="brand"><img src="../logo-mark.png" alt=""><span class="serif" style="letter-spacing:.18em">LUMINA</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div style="padding:18px 8px 0;display:grid;gap:8px">
+      <a class="btn sm" href="../" target="_blank" rel="noopener">View the website</a>
+      <button class="btn sm" id="logout" type="button">Sign out</button>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="top">
+      <div><button class="btn sm menuBtn" id="menuBtn" type="button" aria-controls="side" aria-expanded="false">Sections</button>
+      <h1 id="title" tabindex="-1">Loading…</h1><p class="hint" id="desc" style="margin:6px 0 0"></p></div>
+    </div>
+    <form id="form" novalidate></form>
+  </main>
+  <div class="bar"><span id="msg" aria-live="polite"></span><button class="btn gold" id="save" type="button" disabled>Save changes</button></div>
+</div>
+
+<script>
+/* ======= Repository this editor saves to ======= */
+const REPO={owner:'SewminiDissanayake',name:'Lumina',branch:'main'};
+
+/* ======= What can be edited (mirrors content/*.json) ======= */
+const f=(k,l,t='string',h='',x={})=>({k,l,t,h,...x});
+const SECTIONS=[
+ {id:'settings',label:'Contact and social links',fields:[
+   f('whatsapp','WhatsApp number','string','Country code, no + or spaces. Example: 94771234567'),
+   f('phone','Phone (as shown on the site)','string','Example: +94 77 123 4567'),
+   f('email','Email'),
+   f('instagram','Instagram username','string','Only the username. Example: lumina.production'),
+   f('facebook','Facebook page link','string','Full link, starting with https://'),
+   f('youtube','YouTube channel link','string','Full link, starting with https://'),
+   f('tiktok','TikTok username','string','Only the username, without @'),
+   f('hours','Opening hours','string','Example: Mon to Sat, 9am to 6pm')]},
+ {id:'home',label:'Hero and About text',fields:[
+   f('hero_title_line_1','Hero headline, line 1'),f('hero_title_line_2','Hero headline, line 2'),
+   f('hero_intro','Hero intro sentence','text'),
+   f('about_heading','About heading','string','Also shown on the card in the hero.'),
+   f('about_paragraphs','About paragraphs','text','',{list:true}),
+   f('about_closing','About closing line','string','Also shown on the card in the hero.'),
+   f('goal_heading','Main goal heading'),
+   f('goal_paragraphs','Main goal paragraphs','text','',{list:true}),
+   f('pillars','Motto cards','object','',{list:true,fields:[f('word','Big word'),f('rest','Small words')]})]},
+ {id:'services',label:'Services',list:true,item:'service',fields:[
+   f('title','Service name'),
+   f('icon','Icon','select','',{o:[['video','Video camera'],['photo','Photo camera'],['drone','Drone'],['music','Music'],['doc','Documentary'],['post','Editing']]}),
+   f('description','Short description','text'),
+   f('includes',"What's included",'string','',{list:true}),
+   f('good_for','Good for')]},
+ {id:'films',label:'Films (cinema)',list:true,item:'film',fields:[
+   f('title','Film title'),f('kind','Type','string','Example: Commercial, Music video, Wedding film'),f('year','Year'),
+   f('description','One-line description','text'),f('poster','Poster image','image'),
+   f('video','Video','string','Paste a YouTube link. Big video files should not be uploaded to GitHub.')]},
+ {id:'photos',label:'Photography',list:true,item:'photo',fields:[
+   f('image','Photo','image'),f('title','Title'),
+   f('category','Category','select','',{o:['Weddings','Portraits','Fashion','Events','Products'].map(v=>[v,v])}),
+   f('alt','What the photo shows','string','For blind visitors and Google. Example: A couple holding hands at sunset'),
+   f('description','Story behind the photo','text'),f('client','Client'),f('location','Location'),
+   f('date','Date','string','Example: March 2026'),f('camera','Camera'),f('lens','Lens'),
+   f('settings','Camera settings','string','Example: f/2.0  1/800s  ISO 100')]},
+ {id:'drone',label:'Drone places and footage',list:true,item:'place',desc:'Every place here becomes a pin on the map and on the 3D island.',fields:[
+   f('place','Place name','string','Short name shown on the pin. Example: Aluvihare'),
+   f('location','Map location','string','In Google Maps, right-click the place and click the numbers at the top to copy them. Example: 7.4983, 80.6206'),
+   f('about','Short description','string','Example: The rock temple caves near Matale'),
+   f('video','Video','string','Paste a YouTube link.'),f('poster','Cover image','image')]},
+ {id:'packages',label:'Packages',list:true,item:'package',fields:[
+   f('name','Package name'),f('for',"Who it's for"),f('includes',"What's included",'string','',{list:true}),
+   f('price','Price','string',"Example: From Rs. 150,000. Leave empty to show 'Price on request'."),
+   f('featured','Highlight as "Most booked"','boolean')]},
+ {id:'faq',label:'FAQ',fields:[
+   f('sample_answers','Show the "sample answers" note','boolean','Turn off once the answers are checked.'),
+   f('questions','Questions','object','',{list:true,fields:[f('question','Question'),f('answer','Answer','text')]})]},
+ {id:'reviews',label:'Client reviews',list:true,item:'review',desc:'Only real words from real clients, with their permission. The section stays hidden while this is empty.',fields:[
+   f('quote','What they said','text'),f('name','Client name'),f('role','Shoot','string','Example: Wedding, Kandy')]},
+ {id:'bts',label:'Behind the scenes',fields:[
+   f('reel','Reel','string','Paste a YouTube link.'),
+   f('photos','Photos (up to 4)','object','',{list:true,fields:[f('image','Photo','image'),f('caption','Caption'),f('alt','What the photo shows')]})]}
+];
+
+/* ======= GitHub API ======= */
+const $=id=>document.getElementById(id);
+let TOKEN='',cur=null,data=null,sha=null,dirty=false;
+const api=async(path,opt={})=>{
+  const r=await fetch('https://api.github.com/repos/'+REPO.owner+'/'+REPO.name+path,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+  return r.status===204?null:r.json();
+};
+const b64enc=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const say=(t,k='')=>{const m=$('msg');m.textContent=t;m.className=k};
+
+/* ======= Login ======= */
+async function signIn(tok,remember){
+  TOKEN=tok.trim();
+  try{
+    const r=await api('');
+    if(!r.permissions||!r.permissions.push){throw Object.assign(new Error('no push'),{status:403})}
+    (remember?localStorage:sessionStorage).setItem('lumina-admin-token',TOKEN);
+    $('login').style.display='none';$('app').classList.add('on');buildNav();open(location.hash.slice(1)||'settings');
+  }catch(e){
+    TOKEN='';
+    $('loginErr').textContent=e.status===401?'This token is not valid. Check that you copied all of it, or create a new one.'
+      :e.status===403||e.status===404?"This token can't edit the Lumina repository. Give it Contents: Read and write access to Lumina."
+      :"Couldn't reach GitHub. Check your internet connection and try again.";
+    $('tok').focus();
+  }
+}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const t=$('tok').value;if(!t.trim()){$('loginErr').textContent='Paste your GitHub token first.';$('tok').focus();return}$('loginBtn').disabled=true;signIn(t,$('remember').checked).finally(()=>$('loginBtn').disabled=false)});
+$('tok').addEventListener('input',()=>$('loginErr').textContent='');
+$('logout').onclick=()=>{if(dirty&&!confirm('You have unsaved changes. Sign out anyway?'))return;localStorage.removeItem('lumina-admin-token');sessionStorage.removeItem('lumina-admin-token');location.reload()};
+{const saved=localStorage.getItem('lumina-admin-token')||sessionStorage.getItem('lumina-admin-token');if(saved)signIn(saved,!!localStorage.getItem('lumina-admin-token'))}
+
+/* ======= Navigation ======= */
+function buildNav(){$('nav').innerHTML='';SECTIONS.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.label;b.dataset.id=s.id;b.onclick=()=>{open(s.id);$('side').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')};$('nav').append(b)})}
+$('menuBtn').onclick=()=>{const o=$('side').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){$('side').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');$('menuBtn').focus()}});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+async function open(id){
+  const s=SECTIONS.find(x=>x.id===id)||SECTIONS[0];
+  if(dirty&&cur&&cur.id!==s.id&&!confirm('You have unsaved changes in "'+cur.label+'". Leave without saving?'))return;
+  cur=s;dirty=false;$('save').disabled=true;history.replaceState(null,'','#'+s.id);
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.id===s.id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('title').textContent=s.label;$('desc').textContent=s.desc||'';$('form').innerHTML='<p class="hint">Loading…</p>';say('');
+  try{const r=await api('/contents/content/'+s.id+'.json?ref='+REPO.branch);sha=r.sha;data=JSON.parse(b64dec(r.content))}
+  catch(e){if(e.status===404){sha=null;data=s.list?[]:{}}else{$('form').innerHTML='';say("Couldn't load this section. Check your connection and open it again.",'bad');return}}
+  render();$('title').focus({preventScroll:true});
+}
+
+/* ======= Form building ======= */
+const changed=()=>{dirty=true;$('save').disabled=false;say('Unsaved changes')};
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(k=>k!=null));return e};
+let uid=0;
+
+function input(fd,get,set){
+  const id='f'+(++uid);
+  if(fd.t==='text'){const t=el('textarea',{class:'field',id});t.value=get()??'';t.oninput=()=>{set(t.value);changed()};return[id,t]}
+  if(fd.t==='select'){const s=el('select',{class:'field',id});fd.o.forEach(([v,l])=>s.append(el('option',{value:v},l)));s.value=get()??fd.o[0][0];if(get()==null)set(s.value);s.onchange=()=>{set(s.value);changed()};return[id,s]}
+  if(fd.t==='boolean'){const c=el('input',{type:'checkbox',id});c.checked=!!get();c.onchange=()=>{set(c.checked);changed()};return[id,el('label',{class:'switch',for:id},c,fd.l)]}
+  if(fd.t==='image')return[id,imageInput(id,fd,get,set)];
+  const i=el('input',{class:'field',id,type:'text'});i.value=get()??'';i.oninput=()=>{set(i.value);changed()};return[id,i];
+}
+
+function imageInput(id,fd,get,set){
+  const pv=el('div',{class:'pv','aria-hidden':'true'});
+  const show=src=>{pv.style.backgroundImage=src?`url("${src}")`:'';pv.textContent=src?'':'No image'};
+  const v=get();show(v?(/^(data:|https?:)/.test(v)?v:'../'+v.replace(/^\/+/,'')):'');
+  const file=el('input',{type:'file',accept:'image/*',id,class:'sr',style:'position:absolute;width:1px;height:1px;opacity:0'});
+  const pick=el('button',{type:'button',class:'btn sm',onclick:()=>file.click()},v?'Replace photo':'Upload photo');
+  const rm=el('button',{type:'button',class:'btn sm danger',onclick:()=>{set('');show('');pick.textContent='Upload photo';rm.hidden=true;changed()}},'Remove photo');rm.hidden=!v;
+  const st=el('span',{class:'hint',style:'margin:0'});
+  file.onchange=async()=>{const fl=file.files[0];if(!fl)return;pick.disabled=true;st.textContent='Uploading…';
+    try{const{blob,ext}=await shrink(fl);const name='media/'+slug(fl.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.'+ext;
+      const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
+      await api('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Upload '+name,content:b64,branch:REPO.branch})});
+      set(name);show(URL.createObjectURL(blob));pick.textContent='Replace photo';rm.hidden=false;st.textContent='Uploaded. Press Save changes to use it.';changed()}
+    catch(e){st.textContent="Couldn't upload this photo. Try again, or try a smaller JPG."}
+    finally{pick.disabled=false;file.value=''}};
+  return el('div',{class:'img'},pv,el('div',{},el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},pick,rm),st),file);
+}
+const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'photo';
+/* Resize to max 2000px and JPEG 85%, so the website stays fast */
+async function shrink(fl){
+  const img=await createImageBitmap(fl).catch(()=>null);if(!img)throw new Error('not an image');
+  const k=Math.min(1,2000/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
+  const c=Object.assign(document.createElement('canvas'),{width:w,height:h});c.getContext('2d').drawImage(img,0,0,w,h);
+  const png=fl.type==='image/png'&&fl.size<600000;
+  const blob=await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.85));return{blob,ext:png?'png':'jpg'};
+}
+
+function fieldBlock(fd,obj){
+  if(fd.list&&fd.t==='object')return listBlock(fd,()=>obj[fd.k]||(obj[fd.k]=[]),fd.fields,fd.l,'item');
+  if(fd.list)return simpleList(fd,()=>obj[fd.k]||(obj[fd.k]=[]));
+  const[id,ctl]=input(fd,()=>obj[fd.k],v=>obj[fd.k]=v);
+  if(fd.t==='boolean')return el('div',{class:'fg'},ctl,fd.h?el('span',{class:'hint',style:'margin:4px 0 0 28px'},fd.h):null);
+  return el('div',{class:'fg'},el('label',{class:'l',for:id},fd.l),fd.h?el('span',{class:'hint'},fd.h):null,ctl);
+}
+
+function simpleList(fd,arr){
+  const wrap=el('div',{class:'fg'},el('span',{class:'l'},fd.l),fd.h?el('span',{class:'hint'},fd.h):null);
+  const box=el('div');wrap.append(box);
+  const draw=()=>{box.innerHTML='';arr().forEach((v,i)=>{const[id,ctl]=input({...fd,list:false},()=>arr()[i],x=>arr()[i]=x);ctl.setAttribute('aria-label',fd.l+' '+(i+1));
+    box.append(el('div',{class:'row'},ctl,el('button',{type:'button',class:'btn sm danger','aria-label':'Remove '+fd.l.toLowerCase()+' '+(i+1),onclick:()=>{arr().splice(i,1);changed();draw()}},'Remove')))});
+    box.append(el('button',{type:'button',class:'btn sm',onclick:()=>{arr().push('');changed();draw();box.querySelectorAll('.field')[arr().length-1]?.focus()}},'Add '+(fd.t==='text'?'paragraph':'line')))};
+  draw();return wrap;
+}
+
+function listBlock(fd,arr,fields,label,noun){
+  const wrap=el('div',{class:'fg'});if(label)wrap.append(el('span',{class:'l'},label));
+  const box=el('div');wrap.append(box);
+  const titleOf=o=>{const k=fields.find(x=>x.t==='string'||x.t==='text');return(o&&k&&o[k.k])||'New '+noun};
+  const draw=(openIdx=-1)=>{box.innerHTML='';arr().forEach((o,i)=>{
+      const t=el('span',{class:'t'},titleOf(o));
+      const body=el('div',{class:'body'});fields.forEach(x=>body.append(fieldBlock(x,o)));
+      body.addEventListener('input',()=>t.textContent=titleOf(o));
+      const mv=(d)=>{const a=arr(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];changed();draw(j)};
+      const tog=el('button',{type:'button',class:'btn sm','aria-expanded':String(i===openIdx)},i===openIdx?'Close':'Edit');
+      const item=el('div',{class:'item'+(i===openIdx?'':' closed')},
+        el('header',{},t,tog,
+          el('button',{type:'button',class:'btn sm','aria-label':'Move up',disabled:i===0?'':null,onclick:e=>{e.stopPropagation();mv(-1)}},'↑'),
+          el('button',{type:'button',class:'btn sm','aria-label':'Move down',onclick:e=>{e.stopPropagation();mv(1)}},'↓'),
+          el('button',{type:'button',class:'btn sm danger',onclick:e=>{e.stopPropagation();if(confirm('Delete '+noun+' "'+titleOf(o)+'"?')){arr().splice(i,1);changed();draw()}}},'Delete')),body);
+      if(i===0)item.querySelector('[aria-label="Move up"]').disabled=true;
+      if(i===arr().length-1)item.querySelector('[aria-label="Move down"]').disabled=true;
+      const toggle=()=>{const c=item.classList.toggle('closed');tog.textContent=c?'Edit':'Close';tog.setAttribute('aria-expanded',String(!c))};
+      tog.onclick=e=>{e.stopPropagation();toggle()};item.querySelector('header').onclick=toggle;
+      box.append(item)});
+    box.append(el('button',{type:'button',class:'btn sm',onclick:()=>{const o={};fields.forEach(x=>o[x.k]=x.list?[]:x.t==='boolean'?false:x.t==='select'?x.o[0][0]:'');arr().push(o);changed();draw(arr().length-1);box.querySelectorAll('.item')[arr().length-1].querySelector('.field')?.focus()}},'Add '+noun))};
+  draw();return wrap;
+}
+
+function render(){
+  const fm=$('form');fm.innerHTML='';
+  if(cur.list)fm.append(listBlock({},()=>data,cur.fields,null,cur.item||'item'));
+  else cur.fields.forEach(x=>fm.append(fieldBlock(x,data)));
+}
+
+/* ======= Save ======= */
+async function save(){
+  if(!dirty)return;$('save').disabled=true;say('Saving…');
+  try{const r=await api('/contents/content/'+cur.id+'.json',{method:'PUT',body:JSON.stringify({message:'Update '+cur.label,content:b64enc(JSON.stringify(data,null,2)+'\n'),branch:REPO.branch,...(sha?{sha}:{})})});
+    sha=r.content.sha;dirty=false;say('Saved. The website updates in about 1 to 2 minutes.','ok')}
+  catch(e){$('save').disabled=false;
+    say(e.status===409||e.status===422?'Someone else changed this section. Copy your text, reload the page, and edit again.'
+      :e.status===401?'Your token has expired. Sign out and sign in with a new token.'
+      :"Couldn't save. Check your connection and press Save changes again.",'bad')}
+}
+$('save').onclick=save;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'&&$('app').classList.contains('on')){e.preventDefault();save()}});
+</script>
+</body>
+</html>

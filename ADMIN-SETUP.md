@@ -1,33 +1,35 @@
 # Lumina admin: setup guide
 
-The website reads its text, photos, films and links from the `content/` folder.
-Pages CMS gives the client a simple form to edit those files, with no coding.
+The website reads its text, photos, films, prices and drone places from the `content/` folder.
+The editor at **/admin** (for example `https://sewminidissanayake.github.io/Lumina/admin/`) edits those
+files through GitHub, using a GitHub access token.
 
-## One-time setup (Sew)
+## 1. Create a token (Sew, once a year)
 
-1. Upload the whole `lumina-website` folder to a GitHub repository.
-   Include the hidden file `.pages.yml`.
-2. Turn on GitHub Pages: repository > Settings > Pages > Deploy from branch > `main` / root.
-3. Go to https://app.pagescms.org and sign in with GitHub.
-4. Install the Pages CMS app on the repository when it asks, then open the repository.
-   The sidebar shows: Contact and social links, Hero and About text, Services,
-   Films, Photography, Drone footage, Packages, FAQ, Client reviews, Behind the scenes.
-5. Invite the client: open the project > Collaborators > invite by email.
-   He does not need a GitHub account.
+1. GitHub > your photo (top right) > **Settings** > **Developer settings** (bottom left)
+2. **Personal access tokens** > **Fine-grained tokens** > **Generate new token**
+3. Token name: `Lumina editor`. Expiration: **1 year** (set a reminder to renew it).
+4. Repository access: **Only select repositories** > **Lumina**
+5. Permissions > Repository permissions > **Contents: Read and write**. Leave everything else as it is.
+6. **Generate token** and copy it (it starts with `github_pat_`). GitHub shows it only once.
 
-## How the client edits (Kalana)
+## 2. Sign in to the editor
 
-1. Open `yourdomain/admin` (or https://app.pagescms.org) and sign in with the emailed link.
-2. Pick a section in the sidebar, change it, and press **Save**.
-3. The live site updates in about 1 to 2 minutes. Refresh the page to see it.
+1. Open `/admin` on the live site.
+2. Paste the token, keep "Keep me signed in on this device" ticked, and click **Open editor**.
 
-## Tips
+## 3. Give Kalana access
 
-- **Photos:** upload in the Photo field. Resize to about 2000px on the long side
-  and under 1 MB first, so the site stays fast.
-- **Videos:** paste a **YouTube link**. GitHub limits files to 100 MB,
-  so big video files should not be uploaded.
+Send him the token privately (in person, or a private message you delete afterwards).
+Never post it in a group, an email to others, or inside any file in the repo.
+If it is ever shared by mistake, delete it on GitHub (same page as step 1) and make a new one.
+
+## Editing
+
+- Pick a section on the left, edit, and press **Save changes** (or Ctrl + S).
+- The live site updates in about 1 to 2 minutes.
+- **Photos** are resized automatically (max 2000px) before upload, so the site stays fast.
+- **Videos:** paste a **YouTube link**. Big video files should not go to GitHub.
+- **Drone places:** "Map location" comes from Google Maps: right-click the place, click the numbers at the top to copy them, paste.
 - **Reviews:** only real words from real clients, with their permission.
-  The reviews section stays hidden while it is empty.
-- **FAQ:** turn off "Show sample answers note" once the answers are checked.
-- Everything can be undone: every save is kept in the GitHub history.
+- Every save is kept in the GitHub history, so any mistake can be undone.
