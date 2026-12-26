@@ -1819,9 +1819,13 @@ function studio(){
     const img=mat.map&&mat.map.image;if(!img||!img.width)return;
     const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);
     const d=g.getImageData(0,0,c.width,c.height),p=d.data;
-    for(let i=0;i<p.length;i+=4){const r=p[i],gg=p[i+1],b=p[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx<40||mx-mn<60)continue;
+    for(let i=0;i<p.length;i+=4){const r=p[i],gg=p[i+1],b=p[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx<40||mx-mn<18)continue;
       let h=mx===r?((gg-b)/(mx-mn))*60:mx===gg?(2+(b-r)/(mx-mn))*60:(4+(r-gg)/(mx-mn))*60;if(h<0)h+=360;
-      if(h>30&&h<70&&r>120&&gg>90){const v=Math.min(1,mx/235);p[i]=244*v+8;p[i+1]=238*v+8;p[i+2]=228*v+8}}
+      if(h>42&&h<70&&r>120&&gg>90){const v=Math.min(1,mx/235);p[i]=150*v+10;p[i+1]=16*v+4;p[i+2]=30*v+6;continue}
+      /* skin: warm brown -> fair, keeping the painted shading */
+      const sat=(mx-mn)/mx;if(h>=8&&h<=40&&sat>.25&&sat<.8&&mx>55&&mx<215){const v=Math.min(1.08,.42+mx/250);p[i]=Math.min(255,236*v);p[i+1]=Math.min(255,196*v);p[i+2]=Math.min(255,172*v)}}
+    /* grey crop top -> deep red satin */
+    for(let i=0;i<p.length;i+=4){const r=p[i],gg=p[i+1],b=p[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx>95&&mx<205&&(mx-mn)<22){const v=mx/170;p[i]=Math.min(255,158*v);p[i+1]=18*v;p[i+2]=Math.min(255,32*v)}}
     g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.flipY=mat.map.flipY;t.encoding=T.sRGBEncoding;t.wrapS=mat.map.wrapS;t.wrapT=mat.map.wrapT;mat.map=t;mat.needsUpdate=true;
   }
   function buildAvatars(mg,pg){
@@ -1855,7 +1859,22 @@ function studio(){
     rig.parent.remove(rig);rig.position.set(0,0,0);rig.rotation.set(0,0,0);rig.scale.setScalar(1.05);hold.add(rig);
     const spine2=B('Spine2'),base2=spine2.quaternion.clone();
     const og=new T.Group();og.position.copy(op.position);og.rotation.copy(op.rotation);og.add(ph);world.add(og);op.visible=false;
-    avatar={mixer,acts,cur:0,breathe:t=>{spine2.quaternion.copy(base2).multiply(_q.setFromAxisAngle(V(1,0,0),Math.sin(t*1.4)*.015))}};
+    /* red satin gown: a flared skirt from the waist to the podium, following the hips */
+    const hipsB=m.getObjectByName('mixamorigHips');
+    const legs=['mixamorigLeftUpLeg','mixamorigRightUpLeg'].map(n=>m.getObjectByName(n)).filter(Boolean);
+    const prof=[];for(let k=0;k<=28;k++){const t=k/28;prof.push(new T.Vector2(.122+.5*Math.pow(t,1.25)+.02*Math.sin(t*3),-t))}
+    const sg=new T.LatheGeometry(prof,128),sp2=sg.attributes.position;
+    for(let k=0;k<sp2.count;k++){const x=sp2.getX(k),y=sp2.getY(k),z=sp2.getZ(k),a=Math.atan2(z,x),t=-y,f=1+t*(.055*Math.sin(a*13)+.03*Math.sin(a*5+1.3)+.02*Math.sin(a*21+.4));sp2.setX(k,x*f);sp2.setZ(k,z*f)}
+    sg.computeVertexNormals();
+    const satin=new T.MeshPhysicalMaterial({color:'#4a0410',roughness:.38,metalness:0,sheen:.6,sheenColor:new T.Color('#b0283c'),sheenRoughness:.45,clearcoat:.25,clearcoatRoughness:.35,envMapIntensity:.35,side:T.DoubleSide});
+    const skirt=new T.Mesh(sg,satin);skirt.castShadow=true;skirt.receiveShadow=true;mg2.add(skirt);
+    const _hp=new T.Vector3(),_hq=new T.Quaternion(),_e=new T.Euler(),sway={x:0,z:0,px:null,pz:null};
+    const fitSkirt=dt=>{if(!hipsB)return;legs.forEach(b=>b.scale.setScalar(.001));hipsB.getWorldPosition(_hp);mg2.worldToLocal(_hp);hipsB.getWorldQuaternion(_hq);
+      const top=_hp.y+.15;skirt.position.set(_hp.x,top,_hp.z);skirt.scale.set(1,Math.max(.4,top),1);
+      _e.setFromQuaternion(_hq,'YXZ');skirt.rotation.y=_e.y;
+      if(sway.px!==null&&dt>0){const vx=(_hp.x-sway.px)/dt,vz=(_hp.z-sway.pz)/dt;sway.x+=((vz*.25)-sway.x)*Math.min(1,dt*6);sway.z+=((-vx*.25)-sway.z)*Math.min(1,dt*6)}
+      sway.px=_hp.x;sway.pz=_hp.z;skirt.rotation.x=Math.max(-.12,Math.min(.12,sway.x));skirt.rotation.z=Math.max(-.12,Math.min(.12,sway.z))};
+    avatar={mixer,acts,cur:0,fitSkirt,breathe:t=>{spine2.quaternion.copy(base2).multiply(_q.setFromAxisAngle(V(1,0,0),Math.sin(t*1.4)*.015))}};
     P[9]=AV_POSES[0].y;$('poseN').textContent=`1/${AV_POSES.length}`;
   }
   function avatarPose(){
@@ -1901,7 +1920,7 @@ function studio(){
     const dt=Math.min(clock.getDelta(),.05),time=clock.elapsedTime;
     mA.R.sh.rotation.set(P[0],0,P[1]);mA.R.el.rotation.set(P[2],0,P[3]);mA.L.sh.rotation.set(P[4],0,P[5]);mA.L.el.rotation.set(P[6],0,P[7]);
     headM.rotation.z=P[8];tt.rotation.y=spin.v+P[9];
-    if(avatar){avatar.mixer.update(dt);if(!reduce)avatar.breathe(time)}
+    if(avatar){avatar.mixer.update(dt);if(!reduce)avatar.breathe(time);avatar.fitSkirt&&avatar.fitSkirt(dt)}
     world.rotation.y=scrollRig.a+(reduce?0:Math.sin(time*.13)*.045);world.position.y=scrollRig.y;
     if(!reduce){model.position.y=.16+Math.sin(time*1.6)*.004;body.rotation.x=.22+Math.sin(time*1.1)*.02;rec.visible=Math.sin(time*5)>0;
       for(let i=0;i<N;i++){dp[i*3+1]+=dv[i]*dt;dp[i*3]+=Math.sin(time*.3+i)*.0008;if(dp[i*3+1]>3.6)dp[i*3+1]=0}dg.attributes.position.needsUpdate=true}
