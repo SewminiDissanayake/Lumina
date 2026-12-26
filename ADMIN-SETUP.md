@@ -15,8 +15,16 @@ files through GitHub, using a GitHub access token.
 
 ## 2. Sign in to the editor
 
+**First time on a device**
 1. Open `/admin` on the live site.
-2. Paste the token, keep "Keep me signed in on this device" ticked, and click **Open editor**.
+2. Paste the token and create a **secret code** (at least 6 characters), then type it again.
+3. Click **Open editor**. The token is saved on this device, locked with the secret code.
+
+**Every time after that**
+- Open `/admin` and type only the **secret code**.
+- After 5 wrong tries, the saved token is removed for safety. Paste the token again and make a new secret code.
+- **Sign out** locks the editor again. **Use a different token** removes the saved token from this device.
+- Forgot the secret code? Click **Use a different token**, paste the token, and create a new code.
 
 ## 3. Give Kalana access
 

@@ -220,6 +220,7 @@ content:
     list: true
     fields:
       - { name: name, label: Package name, type: string, required: true }
+      - { name: image, label: Card photo, type: image }
       - { name: for, label: Who it's for, type: string }
       - { name: includes, label: What's included, type: string, list: true }
       - name: price

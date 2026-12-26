@@ -73,13 +73,24 @@ h1{font-family:Cinzel,serif;font-weight:600;font-size:30px;margin:0}
   <form id="loginForm" class="card" novalidate>
     <div class="brand" style="padding:0 0 14px"><img src="../logo-mark.png" alt=""><span class="serif" style="font-size:20px;letter-spacing:.18em">LUMINA</span></div>
     <h1 style="font-size:24px;margin-bottom:6px">Website editor</h1>
-    <p style="color:var(--mute);margin:0 0 20px">Paste your GitHub access token to edit the site. It stays only in this browser.</p>
-    <label class="l" for="tok">GitHub token</label>
-    <input id="tok" class="field mono" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-    <label class="switch" style="margin:12px 0 18px"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
-    <button class="btn gold" style="width:100%" type="submit" id="loginBtn">Open editor</button>
+    <p id="loginIntro" style="color:var(--mute);margin:0 0 20px">First time on this device: paste your GitHub token and create a secret code.</p>
+    <div id="newBox">
+      <label class="l" for="tok">GitHub token</label>
+      <input id="tok" class="field mono" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… or ghp_…">
+      <label class="l" for="sec1" style="margin-top:14px">Create a secret code</label>
+      <span class="hint">At least 6 characters. You'll type only this next time.</span>
+      <input id="sec1" class="field" type="password" autocomplete="new-password">
+      <label class="l" for="sec2" style="margin-top:14px">Type the secret code again</label>
+      <input id="sec2" class="field" type="password" autocomplete="new-password">
+    </div>
+    <div id="unlockBox" hidden>
+      <label class="l" for="sec">Secret code</label>
+      <input id="sec" class="field" type="password" autocomplete="current-password">
+    </div>
+    <button class="btn gold" style="width:100%;margin-top:18px" type="submit" id="loginBtn">Open editor</button>
     <div class="err" id="loginErr" role="alert"></div>
-    <p class="hint" style="margin-top:14px">Don't have a token? See ADMIN-SETUP.md in the project, or ask Sew.</p>
+    <p class="hint" style="margin-top:14px" id="newHint">Don't have a token? See ADMIN-SETUP.md in the project, or ask Sew.</p>
+    <button type="button" class="btn sm" id="useToken" hidden style="margin-top:6px">Use a different token</button>
   </form>
 </section>
 
@@ -151,7 +162,7 @@ const SECTIONS=[
    f('about','Short description','string','Example: The rock temple caves near Matale'),
    f('video','Video','string','Paste a YouTube link.'),f('poster','Cover image','image')]},
  {id:'packages',label:'Packages',list:true,item:'package',fields:[
-   f('name','Package name'),f('for',"Who it's for"),f('includes',"What's included",'string','',{list:true}),
+   f('name','Package name'),f('image','Card photo','image'),f('for',"Who it's for"),f('includes',"What's included",'string','',{list:true}),
    f('price','Price','string',"Example: From Rs. 150,000. Leave empty to show 'Price on request'."),
    f('featured','Highlight as "Most booked"','boolean')]},
  {id:'faq',label:'FAQ',fields:[
@@ -176,26 +187,47 @@ const b64enc=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<
 const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const say=(t,k='')=>{const m=$('msg');m.textContent=t;m.className=k};
 
-/* ======= Login ======= */
-async function signIn(tok,remember){
-  TOKEN=tok.trim();
-  try{
-    const r=await api('');
-    if(!r.permissions||!r.permissions.push){throw Object.assign(new Error('no push'),{status:403})}
-    (remember?localStorage:sessionStorage).setItem('lumina-admin-token',TOKEN);
-    $('login').style.display='none';$('app').classList.add('on');buildNav();open(location.hash.slice(1)||'settings');
-  }catch(e){
-    TOKEN='';
-    $('loginErr').textContent=e.status===401?'This token is not valid. Check that you copied all of it, or create a new one.'
-      :e.status===403||e.status===404?"This token can't edit the Lumina repository. Give it Contents: Read and write access to Lumina."
-      :"Couldn't reach GitHub. Check your internet connection and try again.";
-    $('tok').focus();
-  }
-}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const t=$('tok').value;if(!t.trim()){$('loginErr').textContent='Paste your GitHub token first.';$('tok').focus();return}$('loginBtn').disabled=true;signIn(t,$('remember').checked).finally(()=>$('loginBtn').disabled=false)});
-$('tok').addEventListener('input',()=>$('loginErr').textContent='');
-$('logout').onclick=()=>{if(dirty&&!confirm('You have unsaved changes. Sign out anyway?'))return;localStorage.removeItem('lumina-admin-token');sessionStorage.removeItem('lumina-admin-token');location.reload()};
-{const saved=localStorage.getItem('lumina-admin-token')||sessionStorage.getItem('lumina-admin-token');if(saved)signIn(saved,!!localStorage.getItem('lumina-admin-token'))}
+/* ======= Login: the token is stored on this device encrypted with a secret code ======= */
+const VAULT='lumina-admin-vault',TRIES='lumina-admin-tries';
+localStorage.removeItem('lumina-admin-token');sessionStorage.removeItem('lumina-admin-token');
+const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)),bs=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const keyFrom=async(secret,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},
+  await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function lock(token,secret){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(secret,salt),new TextEncoder().encode(token));
+  localStorage.setItem(VAULT,JSON.stringify({s:bs(salt),i:bs(iv),c:bs(c)}));localStorage.removeItem(TRIES)}
+async function unlock(secret){const v=JSON.parse(localStorage.getItem(VAULT));
+  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(v.i)},await keyFrom(secret,u8(v.s)),u8(v.c));return new TextDecoder().decode(p)}
+const err=t=>$('loginErr').textContent=t;
+function mode(){const saved=!!localStorage.getItem(VAULT);
+  $('newBox').hidden=saved;$('unlockBox').hidden=!saved;$('useToken').hidden=!saved;$('newHint').hidden=saved;
+  $('loginIntro').textContent=saved?'Enter your secret code to open the editor.':'First time on this device: paste your GitHub token and create a secret code.';
+  (saved?$('sec'):$('tok')).focus()}
+async function check(tok){TOKEN=tok.trim();const r=await api('');if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('no push'),{status:403})}
+const ghErr=e=>e.status===401?'This token is not valid or has expired. Create a new one and paste it here.'
+  :e.status===403||e.status===404?"This token can't edit the Lumina repository. Give it Contents: Read and write access to Lumina."
+  :"Couldn't reach GitHub. Check your internet connection and try again.";
+function enter(){$('login').style.display='none';$('app').classList.add('on');buildNav();open(location.hash.slice(1)||'settings')}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();err('');const btn=$('loginBtn');
+  if(localStorage.getItem(VAULT)){
+    const sc=$('sec').value;if(!sc){err('Type your secret code.');$('sec').focus();return}
+    btn.disabled=true;let tok;
+    try{tok=await unlock(sc)}catch(x){const n=+(localStorage.getItem(TRIES)||0)+1;
+      if(n>=5){localStorage.removeItem(VAULT);localStorage.removeItem(TRIES);mode();err('Too many wrong tries. For safety the saved token was removed. Paste the token and create a secret code again.')}
+      else{localStorage.setItem(TRIES,n);err('Wrong secret code. '+(5-n)+' tries left.');$('sec').select()}
+      btn.disabled=false;return}
+    try{await check(tok);localStorage.removeItem(TRIES);enter()}catch(x){TOKEN='';err(ghErr(x))}finally{btn.disabled=false}
+    return}
+  const t=$('tok').value.trim(),a=$('sec1').value,b=$('sec2').value;
+  if(!t){err('Paste your GitHub token first.');$('tok').focus();return}
+  if(a.length<6){err('Make the secret code at least 6 characters.');$('sec1').focus();return}
+  if(a!==b){err("The two secret codes don't match. Type them again.");$('sec2').select();return}
+  btn.disabled=true;
+  try{await check(t);await lock(t,a);$('tok').value=$('sec1').value=$('sec2').value='';enter()}catch(x){TOKEN='';err(ghErr(x))}finally{btn.disabled=false}});
+['tok','sec1','sec2','sec'].forEach(id=>$(id).addEventListener('input',()=>err('')));
+$('useToken').onclick=()=>{if(confirm('Remove the saved token from this device and paste a new one?')){localStorage.removeItem(VAULT);localStorage.removeItem(TRIES);mode()}};
+$('logout').onclick=()=>{if(dirty&&!confirm('You have unsaved changes. Sign out anyway?'))return;location.reload()};
+mode();
 
 /* ======= Navigation ======= */
 function buildNav(){$('nav').innerHTML='';SECTIONS.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s.label;b.dataset.id=s.id;b.onclick=()=>{open(s.id);$('side').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')};$('nav').append(b)})}
