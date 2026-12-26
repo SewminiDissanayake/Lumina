@@ -86,6 +86,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system
 .fab:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 .soc{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink)}.soc:hover{border-color:var(--hot);color:var(--hot)}
 body.film .fab{opacity:0;pointer-events:none}
+.theme-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 88% 6%,rgba(212,162,76,.16),transparent 70%),
+    radial-gradient(55% 60% at 6% 38%,rgba(110,18,32,.55),transparent 72%),
+    radial-gradient(70% 55% at 70% 100%,rgba(74,13,22,.7),transparent 75%),
+    linear-gradient(165deg,#0b0506 0%,#1c080b 42%,#120607 70%,#0b0506 100%)}
+html:not(.dark) .theme-bg{background:
+    radial-gradient(60% 50% at 88% 6%,rgba(232,192,113,.32),transparent 70%),
+    radial-gradient(55% 60% at 6% 38%,rgba(176,74,84,.10),transparent 72%),
+    radial-gradient(70% 55% at 70% 100%,rgba(212,162,76,.18),transparent 75%),
+    linear-gradient(165deg,#f8f2ea 0%,#f3e6d6 45%,#f6ede2 72%,#f8f2ea 100%)}
 html.smooth{scroll-behavior:auto!important}html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 a,button,summary,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{transition:color 150ms ease-out,border-color 150ms ease-out,transform 100ms ease-out}.btn:active{transform:scale(.97)}
@@ -99,7 +110,7 @@ footer{padding-bottom:96px!important}
 </head>
 <body class="bg-bg text-ink">
 
-<canvas id="bgfx" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+<div class="theme-bg" aria-hidden="true"></div>
 
 <!-- NAV -->
 <nav id="nav" class="sticky top-0 z-30 border-b border-transparent bg-bg/90 backdrop-blur-sm transition-colors">
@@ -337,7 +348,7 @@ footer{padding-bottom:96px!important}
 .pv-th img{width:100%;height:100%;object-fit:cover;display:block}.pv-th:hover{opacity:.85}.pv-th[aria-current=true]{opacity:1;border:2px solid #d4a24c}
 @media(max-width:860px){.pv{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto}.pv-info{grid-row:3;grid-column:1;border-left:0;border-top:1px solid rgba(232,192,113,.18)}.pv-thumbs{grid-row:2}.pv-stage img{max-height:62svh}}
 </style>
-<section id="photos" class="relative z-10 py-[clamp(72px,10vw,130px)]" style="background:var(--bg)">
+<section id="photos" class="relative z-10 py-[clamp(72px,10vw,130px)]">
   <div class="wrap">
     <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end mb-8">
       <h2 class="rv wide text-[clamp(32px,5vw,52px)]">Photography</h2>
@@ -424,7 +435,7 @@ footer{padding-bottom:96px!important}
 </section>
 
 <!-- BEHIND THE SCENES -->
-<section id="bts" class="relative z-10 py-[clamp(72px,10vw,130px)]" style="background:var(--bg2)">
+<section id="bts" class="relative z-10 py-[clamp(72px,10vw,130px)]" style="background:color-mix(in srgb,var(--bg2) 45%,transparent)">
   <div class="wrap">
     <div class="flex flex-wrap justify-between items-end gap-5 mb-11">
       <h2 class="rv wide text-[clamp(32px,5vw,52px)]">Behind the scenes</h2>
@@ -641,31 +652,7 @@ const links=$('links');
 $('menuBtn').addEventListener('click',()=>{const o=links.classList.toggle('hidden')===false;links.classList.toggle('flex',o);$('menuBtn').setAttribute('aria-expanded',o)});
 links.addEventListener('click',e=>{if(e.target.tagName==='A'&&innerWidth<768){links.classList.add('hidden');links.classList.remove('flex');$('menuBtn').setAttribute('aria-expanded',false)}});
 
-/* ---------- particle background ---------- */
-(function particles(){
-  const cv=$('bgfx'),cx=cv.getContext('2d');let P=[],W=0,H=0,dpr=1,mx=0,my=0,tmx=0,tmy=0,run=true;
-  const sprite=c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
-    r.addColorStop(0,c[0]);r.addColorStop(.3,c[1]);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return s};
-  const SPR={dark:[sprite(['rgba(255,228,165,1)','rgba(212,162,76,.5)']),sprite(['rgba(255,245,225,.9)','rgba(160,30,45,.35)'])],
-             light:[sprite(['rgba(168,119,42,.9)','rgba(168,119,42,.25)']),sprite(['rgba(110,15,25,.6)','rgba(110,15,25,.12)'])]};
-  function size(){dpr=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.max(36,Math.min(130,Math.round(W*H/13000)));
-    P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random(),v:.1+Math.random()*.35,w:Math.random()*6.28,k:Math.random()<.25?1:0}))}
-  function draw(){
-    mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;cx.clearRect(0,0,W,H);const S=SPR[isDark()?'dark':'light'];
-    for(const p of P){
-      if(!reduce){p.y-=p.v*(.4+p.z);p.w+=.01;p.x+=Math.sin(p.w)*.15;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}}
-      const r=3+p.z*14,x=p.x+mx*(p.z*30),y=p.y+my*(p.z*30);
-      cx.globalAlpha=(.18+p.z*.55)*(isDark()?1:.55);cx.drawImage(S[p.k],x-r,y-r,r*2,r*2);
-    }
-    cx.globalAlpha=1;if(run&&!reduce)requestAnimationFrame(draw);
-  }
-  addEventListener('pointermove',e=>{tmx=e.clientX/W-.5;tmy=e.clientY/H-.5},{passive:true});
-  addEventListener('resize',()=>{size();if(reduce)draw()});
-  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!reduce)requestAnimationFrame(draw)});
-  addEventListener('lumina-theme',()=>{if(reduce)draw()});
-  size();draw();
-})();
+
 
 /* ---------- 3D hover tilt ---------- */
 function tilt(el,max=10){
