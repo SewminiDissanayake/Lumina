@@ -187,7 +187,7 @@ footer{padding-bottom:96px!important}
         <a class="btn" href="#drone">Explore drone <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <a href="#about" id="abCard" aria-controls="about" aria-expanded="false" class="hx hero-ab group mt-8 md:mt-10">
-        <span id="cardH" class="block font-[Instrument_Serif] italic text-[22px] leading-snug text-[#f0cf7e]">Where light meets imagination.</span>
+        <span id="cardH" class="block wide text-[22px] !leading-[1.15] text-ink">Where light meets imagination.</span>
         <span id="cardL" class="block text-[14px] text-mute mt-1.5">We don't just create visuals. We create feelings.</span>
         <span class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-hot mt-3"><span id="abLbl">Read our story</span> <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
@@ -693,7 +693,7 @@ if(C.home){const h=C.home,tx=(id,v)=>{if(v&&$(id))$(id).textContent=v};
 const accent=el=>{if(!el||el.querySelector('.acc'))return;const t=el.textContent.trim(),i=t.lastIndexOf(' ');
   if(i<0){if(t.endsWith('.')){el.textContent=t.slice(0,-1);const d=document.createElement('span');d.className='acc-dot';d.textContent='.';el.append(d)}return}
   el.textContent=t.slice(0,i+1);const e=document.createElement('span');e.className='acc';e.textContent=t.slice(i+1);el.append(e)};
-document.querySelectorAll('h2.wide').forEach(accent);accent($('goalH'));
+document.querySelectorAll('h2.wide').forEach(accent);accent($('goalH'));accent($('cardH'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- smooth scroll: Lenis drives the scroll, GSAP's ticker drives Lenis ---------- */
