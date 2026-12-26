@@ -9,7 +9,7 @@
       "Drone shots where allowed"
     ],
     "price": "",
-    "featured": true
+    "featured": false
   },
   {
     "name": "Event",
@@ -42,6 +42,6 @@
       "Edited aerial film"
     ],
     "price": "",
-    "featured": false
+    "featured": true
   }
 ]
