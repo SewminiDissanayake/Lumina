@@ -87,8 +87,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sa
 .fab:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 .soc{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink)}.soc:hover{border-color:var(--hot);color:var(--hot)}
 body.film .fab{opacity:0;pointer-events:none}
+.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv-card{position:relative;aspect-ratio:5/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer;color:#fff;text-align:left;isolation:isolate;transition:border-color 200ms ease-out}
+.sv-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(8,4,5,.75));transition:opacity 200ms ease-out}
+.sv-card:hover{border-color:rgba(232,192,113,.6)}
+.sv-glyph{position:absolute;right:8%;top:14%;width:42%;height:auto;color:rgba(240,207,126,.22);z-index:-1}
+.sv-no{position:absolute;left:20px;top:16px;font-weight:600;font-size:15px;color:#f0cf7e}
+.sv-t{position:absolute;left:20px;bottom:18px;right:72px;font-weight:600;font-size:clamp(22px,2.1vw,28px);letter-spacing:-.02em;line-height:1.1}
+.sv-go{position:absolute;right:18px;bottom:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.75);display:grid;place-items:center;transition:background 200ms ease-out,color 200ms ease-out,border-color 200ms ease-out}
+.sv-card:hover .sv-go,.sv-card:focus-visible .sv-go{background:#f0cf7e;border-color:#f0cf7e;color:#1a0b0d}
+.sv-dlg{margin:auto;max-height:calc(100svh - 24px);overflow:auto;width:min(560px,calc(100vw - 24px));padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);overflow:hidden}
+.sv-dlg::backdrop{background:rgba(5,2,3,.7);backdrop-filter:blur(4px)}
+.sv-dlg[open]{animation:pvIn 200ms cubic-bezier(.16,1,.3,1)}
+.sv-ph{position:relative;aspect-ratio:16/7;isolation:isolate;overflow:hidden}
+@media (max-width:900px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sv-grid{grid-template-columns:1fr}}
 .acc{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:#f0cf7e}
 html:not(.dark) .acc{color:#9a6a12}
+.acc-dot{color:#f0cf7e}html:not(.dark) .acc-dot{color:#9a6a12}
 h2 .acc{font-size:1.06em}
 .eyebrow{display:flex;align-items:center;gap:14px;margin-top:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e8c071}
 html:not(.dark) .eyebrow{color:#8f6414}
@@ -235,7 +251,18 @@ footer{padding-bottom:96px!important}
       <h2 class="rv wide text-[clamp(36px,5.6vw,64px)]">What we make</h2>
       <p class="rv text-mute max-w-[44ch] m-0">From one-day product shoots to full music videos, we plan, film, fly and finish every project in-house.</p>
     </div>
-    <div id="svcList" class="border-t border-line"></div>
+    <div id="svcList" class="sv-grid"></div>
+    <dialog id="svView" class="sv-dlg" aria-labelledby="svT">
+      <div class="sv-ph" id="svPh"></div>
+      <div class="p-[clamp(20px,3vw,32px)]">
+        <div class="flex justify-between items-start gap-3"><p id="svN" class="text-[13px] font-semibold tracking-[.14em] text-hot m-0"></p><button class="btn !min-h-9 !px-3.5 !text-sm" id="svX" type="button">Close</button></div>
+        <h3 id="svT" class="wide text-[clamp(28px,3.4vw,40px)] mt-2 mb-3"></h3>
+        <p id="svD" class="text-mute m-0"></p>
+        <ul id="svInc" class="m-0 mt-5 p-0 list-none flex flex-wrap gap-2"></ul>
+        <p id="svG" class="text-[15px] text-mute mt-5 mb-0"></p>
+        <a class="btn btn-red mt-6" id="svBook" href="#contact">Ask about this service <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </dialog>
   </div>
 </section>
 
@@ -343,11 +370,32 @@ footer{padding-bottom:96px!important}
 <!-- PHOTOS -->
 <style>
 /* photography: editorial masonry gallery + detail viewer with the story and settings of each shot */
-.ph-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:28px}
-.ph-tab{min-height:44px;padding:0 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);font:600 15px Archivo,sans-serif;cursor:pointer;transition:color 150ms ease-out,border-color 150ms ease-out}
+.ph-bar{display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.ph-tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.ph-view{display:flex;gap:4px;padding-bottom:6px}.ph-view button{width:38px;height:38px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.ph-view button:hover{color:var(--ink)}.ph-view button[aria-pressed=true]{color:var(--hot);border-color:var(--line)}
+.ph-tab{min-height:44px;padding:0 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;transition:color 150ms ease-out,border-color 150ms ease-out}
 .ph-tab small{font-weight:500;font-size:13px;margin-left:6px;color:var(--mute)}
 .ph-tab:hover{color:var(--ink)}.ph-tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--color-brand,#d4a24c)}
-.ph-grid{columns:3 300px;column-gap:20px}
+.ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,232px);gap:14px;grid-auto-flow:dense}
+.ph-grid .ph-card{position:relative;margin:0;border-radius:10px;overflow:hidden}
+.ph-grid .ph-card:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
+.ph-grid .ph-card:nth-child(7n+5){grid-column:span 2}
+.ph-grid .ph-img{position:absolute;inset:0;aspect-ratio:auto;border-radius:10px}
+.ph-cap{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(8,4,5,.82));color:#f5ede3;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity 200ms ease-out,transform 200ms ease-out}
+.ph-card:hover .ph-cap,.ph-card:focus-visible .ph-cap,.ph-grid .ph-card:nth-child(7n+1) .ph-cap{opacity:1;transform:none}
+@media (hover:none){.ph-cap{opacity:1;transform:none}}
+.ph-cap .m{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e9dccb}
+.ph-cap .t{display:block;margin-top:4px;font:italic 400 22px/1.1 "Instrument Serif",Georgia,serif;color:#fff}
+.ph-grid .ph-card:nth-child(7n+1) .ph-cap .t{font-size:clamp(26px,3vw,40px)}
+.ph-go{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity 200ms ease-out}
+.ph-card:hover .ph-go,.ph-card:focus-visible .ph-go,.ph-grid .ph-card:nth-child(7n+1) .ph-go{opacity:1}
+.ph-grid.list{display:grid;grid-template-columns:1fr;grid-auto-rows:auto;gap:0}
+.ph-grid.list .ph-card{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line);grid-column:auto!important;grid-row:auto!important}
+.ph-grid.list .ph-img{position:relative;height:84px;border-radius:6px}
+.ph-grid.list .ph-cap{position:static;padding:0;background:none;color:var(--ink);opacity:1;transform:none}
+.ph-grid.list .ph-cap .m{color:var(--mute)}.ph-grid.list .ph-cap .t{color:var(--ink);font-size:24px}
+.ph-grid.list .ph-go{position:static;opacity:1;border-color:var(--line);color:var(--ink)}
+@media (max-width:760px){.ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}.ph-grid .ph-card:nth-child(7n+5){grid-column:auto}.ph-grid.list .ph-card{grid-template-columns:88px minmax(0,1fr) auto;gap:12px}.ph-grid.list .ph-img{height:66px}}
 .ph-card{break-inside:avoid;margin:0 0 26px;display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer}
 .ph-img{position:relative;display:block;overflow:hidden;border-radius:4px;background:var(--bg2);aspect-ratio:var(--ar);border:1px solid var(--line)}
 .ph-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 300ms ease-out,transform 300ms cubic-bezier(.16,1,.3,1)}
@@ -376,8 +424,10 @@ footer{padding-bottom:96px!important}
       <h2 class="rv wide text-[clamp(36px,5.6vw,64px)]">Photography.</h2>
       <p class="text-mute m-0 max-w-[56ch]">Weddings, portraits, fashion, events and products, lit and shot with the same care as our films. Open any photo to read the story behind it and the settings we used.</p>
     </div>
-    <div class="ph-tabs" id="phTabs" role="tablist" aria-label="Photo categories"></div>
+    <div class="ph-bar"><div class="ph-tabs" id="phTabs" role="tablist" aria-label="Photo categories"></div>
+      <div class="ph-view" role="group" aria-label="Layout"><button type="button" id="phGridBtn" aria-pressed="true" aria-label="Show as grid" data-tip="Grid"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M2 2h6v6H2zM10 2h6v6h-6zM2 10h6v6H2zM10 10h6v6h-6z"/></svg></button><button type="button" id="phListBtn" aria-pressed="false" aria-label="Show as list" data-tip="List"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div>
     <div class="ph-grid" id="phGrid" role="tabpanel" aria-labelledby="phTab-All"></div>
+    <div class="text-center mt-8"><button type="button" class="btn" id="phMore" hidden>View all photos <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <p id="phNote" class="text-[13px] text-mute mt-2">Sample photos and details shown. Replace with Lumina's own work.</p>
   </div>
   <dialog id="phView" aria-labelledby="pvT">
@@ -640,7 +690,9 @@ if(C.home){const h=C.home,tx=(id,v)=>{if(v&&$(id))$(id).textContent=v};
  ps('abParas',h.about_paragraphs,'mb-6');ps('goalParas',h.goal_paragraphs,'mb-7');
  if(Array.isArray(h.pillars)&&h.pillars.length){const ul=$('pillars');const tpl=ul.firstElementChild.cloneNode(true);ul.replaceChildren(...h.pillars.filter(x=>x&&x.word).map(x=>{const li=tpl.cloneNode(true);li.children[0].textContent=x.word;li.children[1].textContent=x.rest||'';return li}))}}
 /* italic gold accent on the last word of each heading (client's style) */
-const accent=el=>{if(!el||el.querySelector('.acc'))return;const t=el.textContent.trim(),i=t.lastIndexOf(' ');el.textContent='';if(i>0)el.append(t.slice(0,i+1));const e=document.createElement('span');e.className='acc';e.textContent=i>0?t.slice(i+1):t;el.append(e)};
+const accent=el=>{if(!el||el.querySelector('.acc'))return;const t=el.textContent.trim(),i=t.lastIndexOf(' ');
+  if(i<0){if(t.endsWith('.')){el.textContent=t.slice(0,-1);const d=document.createElement('span');d.className='acc-dot';d.textContent='.';el.append(d)}return}
+  el.textContent=t.slice(0,i+1);const e=document.createElement('span');e.className='acc';e.textContent=t.slice(i+1);el.append(e)};
 document.querySelectorAll('h2.wide').forEach(accent);accent($('goalH'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -701,7 +753,7 @@ const ICONS={
  doc:'<circle cx="24" cy="24" r="19"/><circle cx="24" cy="12" r="4"/><circle cx="24" cy="36" r="4"/><circle cx="12" cy="24" r="4"/><circle cx="36" cy="24" r="4"/>',
  post:'<path d="M8 10v28M20 10v28M32 10v28"/><circle cx="8" cy="18" r="4"/><circle cx="20" cy="30" r="4"/><circle cx="32" cy="22" r="4"/><path d="M40 10v28"/>'
 };
-const SERVICES=C.services?.map(x=>({i:x.icon||'video',t:x.title||'',d:x.description||'',inc:(x.includes||[]).filter(Boolean),good:x.good_for||''}))||[
+const SERVICES=C.services?.map(x=>({i:x.icon||'video',t:x.title||'',d:x.description||'',inc:(x.includes||[]).filter(Boolean),good:x.good_for||'',img:md(x.image)}))||[
  {i:'video',t:'Video production',d:'Commercials, brand films and social content, scripted and shot to look like cinema.',inc:['Concept and script','Cinema camera crew','Lighting','Sound recording'],good:'Brands, restaurants, hotels, product launches.'},
  {i:'photo',t:'Photography',d:'Portraits, fashion, events and products, lit in the studio or on location.',inc:['Studio or location','Lighting setup','Retouching','Online gallery'],good:'Fashion labels, couples, events, small businesses.'},
  {i:'drone',t:'Drone filming',d:'Smooth aerial shots of venues, landscapes, events and property.',inc:['4K aerial footage','Licensed pilot','Location scouting','Aerial photos'],good:'Hotels, real estate, weddings, tourism films.'},
@@ -709,17 +761,19 @@ const SERVICES=C.services?.map(x=>({i:x.icon||'video',t:x.title||'',d:x.descript
  {i:'doc',t:'Documentary',d:'Real people and places, told honestly, from short pieces to longer films.',inc:['Research and interviews','Small crew filming','Archive and B-roll','Subtitles'],good:'NGOs, culture, travel and personal stories.'},
  {i:'post',t:'Post-production',d:'Editing, colour grading, sound design and motion titles for your footage or ours.',inc:['Story edit','Colour grading','Sound mix','Titles and graphics'],good:'Anyone with footage that needs finishing.'}
 ];
-$('svcList').innerHTML=SERVICES.map((s,n)=>`<details class="group border-b border-line"${n===0?' open':''}>
- <summary class="list-none grid grid-cols-[44px_minmax(0,1fr)_40px] md:grid-cols-[64px_minmax(0,1fr)_minmax(0,1fr)_40px] gap-3.5 md:gap-5 items-center py-6 cursor-pointer">
-  <svg class="size-[34px] md:size-11 text-brand transition-transform duration-500 group-open:rotate-[-8deg] group-open:scale-110" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.i]}</svg>
-  <h3 class="wide text-[clamp(24px,3.4vw,40px)] transition-colors group-hover:text-hot group-open:text-hot">${s.t}</h3>
-  <p class="m-0 text-mute col-start-2 row-start-2 col-span-2 md:col-auto md:row-auto md:col-span-1">${s.d}</p>
-  <span class="col-start-3 row-start-1 md:col-auto md:row-auto size-10 rounded-full border border-line grid place-items-center transition-all duration-300 group-open:rotate-45 group-open:bg-brand group-open:border-brand group-open:text-[#1a0b0d]" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2"/></svg></span>
- </summary>
- <div class="grid md:grid-cols-[64px_minmax(0,1fr)_minmax(0,1fr)_40px] gap-5 pb-8">
-  <ul class="md:col-start-2 m-0 p-0 list-none flex flex-wrap gap-2">${s.inc.map(x=>`<li class="px-3.5 py-1.5 rounded-full bg-bg2 border border-line text-sm">${x}</li>`).join('')}</ul>
-  <div class="md:col-start-3 text-mute text-[15px]"><b class="text-ink">Good for:</b> ${s.good}</div>
- </div></details>`).join('');
+/* services: photo cards; each opens a panel with the details */
+const SV_TONES=[['#3a1a10','#0e0607'],['#5a0d18','#14060a'],['#0f3b3c','#081415'],['#4a0d16','#0b0506'],['#3b2a18','#0d0806'],['#1d1630','#08060c']];
+const svBg=(s,n)=>s.img?`url('${encodeURI(s.img)}') center/cover`:`radial-gradient(90% 90% at 70% 20%,${SV_TONES[n%6][0]},${SV_TONES[n%6][1]} 75%)`;
+$('svcList').innerHTML=SERVICES.map((s,n)=>`<button type="button" class="sv-card" data-n="${n}" aria-haspopup="dialog" aria-label="${esc(s.t)}: see details" style="background:${svBg(s,n)}">${s.img?'':`<svg class="sv-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.i]||ICONS.video}</svg>`}<span class="sv-no">${String(n+1).padStart(2,'0')}</span><span class="sv-t">${esc(s.t)}</span><span class="sv-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
+{const dlg=$('svView');let trig=null,cur=0;
+ const show=n=>{const s=SERVICES[n];cur=n;$('svN').textContent=String(n+1).padStart(2,'0');$('svT').textContent=s.t;$('svD').textContent=s.d;
+   $('svInc').innerHTML=s.inc.map(x=>`<li class="px-3.5 py-1.5 rounded-full bg-bg border border-line text-sm">${esc(x)}</li>`).join('');
+   $('svG').innerHTML=s.good?`<b class="text-ink">Good for:</b> ${esc(s.good)}`:'';$('svPh').style.background=svBg(s,n);$('svPh').innerHTML=s.img?'':`<svg class="sv-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.i]||ICONS.video}</svg>`};
+ $('svcList').addEventListener('click',e=>{const b=e.target.closest('.sv-card');if(!b)return;trig=b;show(+b.dataset.n);dlg.showModal();$('svX').focus()});
+ const close=()=>{dlg.close()};$('svX').onclick=close;
+ dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+ dlg.addEventListener('close',()=>{trig&&trig.focus({preventScroll:true})});
+ $('svBook').addEventListener('click',e=>{e.preventDefault();const t=SERVICES[cur].t;trig=null;dlg.close();const f=$('fType');[...f.options].forEach(o=>{if(o.text===t)f.value=o.value});goTo($('contact'));setTimeout(()=>$('fName').focus({preventScroll:true}),reduce?0:700)});}
 
 /* ---------- work: cinema screening room ---------- */
 /* EDIT: add each real project here. img = poster/thumbnail path (e.g. 'work/flux.jpg'); video = an .mp4 path or a YouTube link (YouTube plays on the live site, not inside the Claude preview). */
@@ -880,16 +934,20 @@ const samplePrint=(p,i)=>{const land=p.cat==='Events'||p.cat==='Products'&&i%2,W
   const im=g.getImageData(0,0,W,H),d=im.data;for(let k=0;k<d.length;k+=4){const n=(Math.random()-.5)*10;d[k]+=n;d[k+1]+=n;d[k+2]+=n}g.putImageData(im,0,0);
   return {url:c.toDataURL('image/jpeg',.86),ar:`${W}/${H}`}};
 const phShots=PHOTOS.map((p,i)=>p.src?{url:p.src,ar:'4/5'}:samplePrint(p,i));
-let phCat='All',phList=[],phAt=0,phTrig=null;
+let phCat='All',phList=[],phAt=0,phTrig=null,phAllOpen=false;
 const counts={All:PHOTOS.length};CATS.forEach(c=>counts[c]=PHOTOS.filter(p=>p.cat===c).length);
 $('phTabs').innerHTML=['All',...CATS].map(c=>`<button class="ph-tab" role="tab" id="phTab-${c}" aria-selected="${c==='All'}" tabindex="${c==='All'?0:-1}" data-c="${c}">${c==='All'?'All work':c}<small>${counts[c]}</small></button>`).join('');
 function phRender(){
-  phList=PHOTOS.map((p,i)=>i).filter(i=>phCat==='All'||PHOTOS[i].cat===phCat);
+  const all=PHOTOS.map((p,i)=>i).filter(i=>phCat==='All'||PHOTOS[i].cat===phCat);
+  phList=all;const shown=(phCat==='All'&&!phAllOpen&&all.length>7)?all.slice(0,7):all;$('phMore').hidden=shown.length===all.length;
   $('phGrid').setAttribute('aria-labelledby','phTab-'+phCat);
-  $('phGrid').innerHTML=phList.map(i=>{const p=PHOTOS[i],s=phShots[i];return `<button class="ph-card" data-i="${i}" aria-label="Open ${esc(p.title)}, ${esc(p.cat)}, ${esc(p.location)}"><span class="ph-img" style="--ar:${s.ar}"><img src="${s.url}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></span><span class="t">${esc(p.title)}</span><span class="m">${esc(p.cat)}, ${esc(p.location)}</span></button>`}).join('');
+  $('phGrid').innerHTML=shown.map(i=>{const p=PHOTOS[i],s=phShots[i];return `<button class="ph-card" data-i="${i}" aria-label="Open ${esc(p.title)}, ${esc(p.cat)}, ${esc(p.location)}"><span class="ph-img" style="--ar:${s.ar}"><img src="${s.url}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></span><span class="ph-cap"><span class="m">${esc(p.cat)}${p.location?' / '+esc(p.location):''}</span><span class="t">${esc(p.title)}</span></span><span class="ph-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('');
   $('phGrid').querySelectorAll('img').forEach(im=>{const f=()=>im.classList.add('ok');if(im.complete)f();else{im.addEventListener('load',f,{once:true});im.addEventListener('error',f,{once:true})}});
 }
 if(PHOTOS.length&&PHOTOS.every(p=>p.src))$('phNote')?.remove();
+$('phMore').onclick=()=>{phAllOpen=true;const n=$('phGrid').children.length;phRender();$('phGrid').children[n]?.focus()};
+{const setV=l=>{$('phGrid').classList.toggle('list',l);$('phGridBtn').setAttribute('aria-pressed',!l);$('phListBtn').setAttribute('aria-pressed',l);try{localStorage.setItem('lumina-ph-view',l?'list':'grid')}catch(e){}};
+ $('phGridBtn').onclick=()=>setV(false);$('phListBtn').onclick=()=>setV(true);try{if(localStorage.getItem('lumina-ph-view')==='list')setV(true)}catch(e){}}
 const tabs=()=>[...$('phTabs').querySelectorAll('.ph-tab')];
 const pickTab=b=>{phCat=b.dataset.c;tabs().forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});phRender()};
 $('phTabs').addEventListener('click',e=>{const b=e.target.closest('.ph-tab');if(b)pickTab(b)});
