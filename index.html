@@ -1537,7 +1537,11 @@ function studio(){
   const blackCloth=std('#121214',{roughness:.95});
   function softbox(x,z){
     const g=new T.Group();g.position.set(x,0,z);world.add(g);
-    for(let i=0;i<3;i++){const a=i*2.094+.4,leg=mesh(new T.CylinderGeometry(.013,.013,1.0,8),metal);leg.position.set(Math.cos(a)*.32,.44,Math.sin(a)*.32);leg.rotation.set(Math.sin(a)*.62,0,-Math.cos(a)*.62);g.add(leg);
+    for(let i=0;i<3;i++){const a=i*2.094+.4;
+      /* each leg runs from its foot on the floor up to the hub, so the tripod spreads outward at the bottom */
+      const ft=new T.Vector3(Math.cos(a)*.6,.02,Math.sin(a)*.6),tp=new T.Vector3(Math.cos(a)*.03,.82,Math.sin(a)*.03),dir=tp.clone().sub(ft),len=dir.length();
+      const leg=mesh(new T.CylinderGeometry(.013,.013,len,8),metal);leg.position.copy(ft).addScaledVector(dir,.5);leg.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());g.add(leg);
+      const brace=mesh(new T.CylinderGeometry(.007,.007,.36,6),metal),bf=ft.clone().lerp(tp,.42),bt=new T.Vector3(0,.62,0),bd=bt.clone().sub(bf);brace.scale.y=bd.length()/.36;brace.position.copy(bf).addScaledVector(bd,.5);brace.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),bd.normalize());g.add(brace);
       const foot=mesh(new T.CylinderGeometry(.025,.025,.02,10),blackCloth);foot.position.set(Math.cos(a)*.6,.01,Math.sin(a)*.6);g.add(foot)}
     const hub=mesh(new T.CylinderGeometry(.035,.035,.12,16),metal);hub.position.y=.86;g.add(hub);
     const pole=mesh(new T.CylinderGeometry(.018,.022,1.7,16),metal);pole.position.y=1.7;g.add(pole);
