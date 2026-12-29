@@ -9,7 +9,8 @@
       "Lighting",
       "Sound recording"
     ],
-    "good_for": "Brands, restaurants, hotels, product launches."
+    "good_for": "Brands, restaurants, hotels, product launches.",
+    "image": "media/01-video-production-my97dadz.jpg"
   },
   {
     "icon": "photo",
@@ -21,7 +22,8 @@
       "Retouching",
       "Online gallery"
     ],
-    "good_for": "Fashion labels, couples, events, small businesses."
+    "good_for": "Fashion labels, couples, events, small businesses.",
+    "image": "media/02-photography-my97dhwc.jpg"
   },
   {
     "icon": "drone",
@@ -33,7 +35,8 @@
       "Location scouting",
       "Aerial photos"
     ],
-    "good_for": "Hotels, real estate, weddings, tourism films."
+    "good_for": "Hotels, real estate, weddings, tourism films.",
+    "image": "media/03-drone-filming-my97douq.jpg"
   },
   {
     "icon": "music",
@@ -45,7 +48,8 @@
       "Performance shoot",
       "Colour grade"
     ],
-    "good_for": "Artists, bands and labels."
+    "good_for": "Artists, bands and labels.",
+    "image": "media/04-music-videos-my97dv8q.jpg"
   },
   {
     "icon": "doc",
@@ -57,7 +61,8 @@
       "Archive and B-roll",
       "Subtitles"
     ],
-    "good_for": "NGOs, culture, travel and personal stories."
+    "good_for": "NGOs, culture, travel and personal stories.",
+    "image": "media/05-documentary-my97dzsq.jpg"
   },
   {
     "icon": "post",
@@ -69,6 +74,7 @@
       "Sound mix",
       "Titles and graphics"
     ],
-    "good_for": "Anyone with footage that needs finishing."
+    "good_for": "Anyone with footage that needs finishing.",
+    "image": "media/06-post-production-my97e4oa.jpg"
   }
 ]
