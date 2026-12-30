@@ -259,7 +259,7 @@ async function open(id){
 
 /* ======= Form building ======= */
 const changed=()=>{dirty=true;$('save').disabled=false;say('Unsaved changes')};
-const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(k=>k!=null));return e};
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(v==null)continue;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(k=>k!=null));return e};
 let uid=0;
 
 function input(fd,get,set){

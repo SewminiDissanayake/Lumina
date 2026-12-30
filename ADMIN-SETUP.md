@@ -37,6 +37,10 @@ If it is ever shared by mistake, delete it on GitHub (same page as step 1) and m
 - Pick a section on the left, edit, and press **Save changes** (or Ctrl + S).
 - The live site updates in about 1 to 2 minutes.
 - **Photos** are resized automatically (max 2000px) before upload, so the site stays fast.
+- **Photo shoots:** in Photography, one item is one shoot. "Cover photo" shows in the box on the website. "All photos from this shoot"
+  opens as a lookbook page: choose many JPG photos at once, use the arrows to change the order (the first one is the biggest). PSD files don't work.
+- **Quote:** optional. Your own words, or a real client's words with their permission. If it is empty, nothing shows.
+- **Samples:** delete the sample shoots and films you don't need. Empty categories disappear by themselves.
 - **Videos:** paste a **YouTube link**. Big video files should not go to GitHub.
 - **Drone places:** "Map location" comes from Google Maps: right-click the place, click the numbers at the top to copy them, paste.
 - **Reviews:** only real words from real clients, with their permission.
