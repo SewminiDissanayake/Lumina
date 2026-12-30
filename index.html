@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="Lumina Production">
 <meta property="og:title" content="Lumina Production | Photo, video and drone">
 <meta property="og:description" content="Weddings, events, commercials and aerial films, shot across Sri Lanka.">
-<meta property="og:url" content="https://sewminidissanayake.github.io/Lumina/">
-<meta property="og:image" content="https://sewminidissanayake.github.io/Lumina/og-image.jpg">
+<meta property="og:url" content="https://luminaproduction.lk/">
+<meta property="og:image" content="https://luminaproduction.lk/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
@@ -777,7 +777,7 @@ setTimeout(end,3500);l.addEventListener('click',end)});
   <div class="wrap flex flex-wrap gap-5 justify-between items-center text-mute text-sm">
     <a href="#top" class="no-underline flex items-center gap-3"><img src="logo-mark.png" alt="" width="34" height="34" class="size-8 object-contain rounded-md bg-[#0b0506] dark:bg-transparent"><span class="wide gold tracking-[.22em]">LUMINA</span></a>
     <nav class="flex flex-wrap gap-5"><a href="#about" class="no-underline hover:text-ink">About</a><a href="#services" class="no-underline hover:text-ink">Services</a><a href="#work" class="no-underline hover:text-ink">Work</a><a href="#photos" class="no-underline hover:text-ink">Photos</a><a href="#drone" class="no-underline hover:text-ink">Drone</a><a href="#packages" class="no-underline hover:text-ink">Packages</a><a href="#faq" class="no-underline hover:text-ink">FAQ</a><a href="#contact" class="no-underline hover:text-ink">Contact</a></nav>
-    <span>© 2026 Lumina Production. Sri Lanka.</span>
+    <span id="copy" style="padding:12px 0;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent">© 2026 Lumina Production. Sri Lanka.</span>
   </div>
   <div class="wrap mt-6 pt-6 border-t border-line flex flex-wrap gap-5 justify-between items-center text-mute text-sm">
     <div id="social" class="flex gap-2.5"></div>
@@ -1172,6 +1172,8 @@ const pickTab=b=>{phCat=b.dataset.c;tabs().forEach(x=>{x.setAttribute('aria-sele
 $('phTabs').addEventListener('click',e=>{const b=e.target.closest('.ph-tab');if(b)pickTab(b)});
 $('phTabs').addEventListener('keydown',e=>{const t=tabs(),k=t.indexOf(document.activeElement);if(k<0)return;let n=null;if(e.key==='ArrowRight')n=(k+1)%t.length;if(e.key==='ArrowLeft')n=(k-1+t.length)%t.length;if(e.key==='Home')n=0;if(e.key==='End')n=t.length-1;if(n!==null){e.preventDefault();t[n].focus();pickTab(t[n])}});
 for(const [id,l] of [['photos',PHOTOS],['work',WORK]])if(!l.length){$(id).hidden=true;document.querySelectorAll(`a[href="#${id}"]`).forEach(a=>a.hidden=true)}
+/* 5 quick taps on the copyright line open the editor's login page */
+{let n=0,t=0;$('copy').addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n===5){n=0;location.href='admin/'}})}
 /* detail viewer */
 const pv=$('phView');
 /* one shoot = one cover on the page; inside, a lookbook of the whole set */

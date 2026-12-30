@@ -1,7 +1,7 @@
 # Lumina admin: setup guide
 
 The website reads its text, photos, films, prices and drone places from the `content/` folder.
-The editor at **/admin** (for example `https://sewminidissanayake.github.io/Lumina/admin/`) edits those
+The editor at **/admin** (for example `https://luminaproduction.lk/admin/`) edits those
 files through GitHub, using a GitHub access token.
 
 ## 1. Create a token (Sew, once a year)
