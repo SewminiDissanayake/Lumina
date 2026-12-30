@@ -20,6 +20,32 @@
     ]
   },
   {
+    "image": "media/dsc02997-mya9197w.jpg",
+    "category": "Fashion",
+    "title": "Red room",
+    "alt": "A model standing in a red studio",
+    "description": "A low camera angle and a long lens make the figure tall and calm. The red walls carry the brand colour of the collection.",
+    "client": "Clothing label",
+    "location": "Studio",
+    "date": "February 2026",
+    "camera": "Full-frame mirrorless",
+    "lens": "70-200mm f/2.8",
+    "settings": "f/4  1/160s  ISO 200",
+    "photos": [
+      "media/dsc02997-mya92szt-1067x1600.jpg",
+      "media/dsc02995-mya92o12-1067x1600.jpg",
+      "media/dsc02985-mya91zze-1067x1600.jpg",
+      "media/dsc02996-mya92qjh-1067x1600.jpg",
+      "media/dsc02986-mya922aq-1067x1600.jpg",
+      "media/dsc02989-mya929a2-1067x1600.jpg",
+      "media/dsc02987-mya924m6-1067x1600.jpg",
+      "media/dsc02988-mya926yt-1067x1600.jpg",
+      "media/dsc02990-mya92bnr-1067x1600.jpg",
+      "media/dsc02991-mya92dzx-1067x1600.jpg",
+      "media/dsc02993-mya92j4x-1067x1600.jpg"
+    ]
+  },
+  {
     "image": "",
     "category": "Weddings",
     "title": "Golden hour vows",
@@ -96,32 +122,6 @@
     "camera": "Full-frame mirrorless",
     "lens": "85mm f/1.4",
     "settings": "f/2.8  1/200s  ISO 100"
-  },
-  {
-    "image": "media/dsc02997-mya9197w.jpg",
-    "category": "Fashion",
-    "title": "Red room",
-    "alt": "A model standing in a red studio",
-    "description": "A low camera angle and a long lens make the figure tall and calm. The red walls carry the brand colour of the collection.",
-    "client": "Clothing label",
-    "location": "Studio",
-    "date": "February 2026",
-    "camera": "Full-frame mirrorless",
-    "lens": "70-200mm f/2.8",
-    "settings": "f/4  1/160s  ISO 200",
-    "photos": [
-      "media/dsc02997-mya92szt-1067x1600.jpg",
-      "media/dsc02995-mya92o12-1067x1600.jpg",
-      "media/dsc02985-mya91zze-1067x1600.jpg",
-      "media/dsc02996-mya92qjh-1067x1600.jpg",
-      "media/dsc02986-mya922aq-1067x1600.jpg",
-      "media/dsc02989-mya929a2-1067x1600.jpg",
-      "media/dsc02987-mya924m6-1067x1600.jpg",
-      "media/dsc02988-mya926yt-1067x1600.jpg",
-      "media/dsc02990-mya92bnr-1067x1600.jpg",
-      "media/dsc02991-mya92dzx-1067x1600.jpg",
-      "media/dsc02993-mya92j4x-1067x1600.jpg"
-    ]
   },
   {
     "image": "",
