@@ -46,11 +46,18 @@ h1{font-family:Cinzel,serif;font-weight:600;font-size:30px;margin:0}
 .item{border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:12px}
 .item>header{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
 .item>header .t{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.item>header{flex-wrap:wrap}.item>header .t{flex:1 0 100%}}
 .item>.body{padding:4px 16px 14px;border-top:1px solid var(--line)}
 .item.closed>.body{display:none}
 .row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.row .btn{margin-top:4px}.row .field{flex:1}
 .img{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .img .pv{width:120px;height:84px;border-radius:10px;border:1px solid var(--line);background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}.set:not(:empty){margin-bottom:12px}
+.set figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.set img{display:block;width:100%;height:132px;object-fit:contain}
+.set figcaption{display:flex;border-top:1px solid var(--line)}
+.set button{flex:1;min-height:40px;border:0;background:none;cursor:pointer;font-size:13px}.set .x{flex:2}
+.set button:hover{background:var(--bg3)}.set .x:hover{color:var(--bad)}.set button:disabled{opacity:.3;cursor:default}
 .switch{display:flex;align-items:center;gap:10px;cursor:pointer}
 .switch input{width:18px;height:18px;accent-color:var(--gold)}
 .bar{position:fixed;left:260px;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(22,10,12,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
@@ -149,8 +156,10 @@ const SECTIONS=[
    f('title','Film title'),f('kind','Type','string','Example: Commercial, Music video, Wedding film'),f('year','Year'),
    f('description','One-line description','text'),f('poster','Poster image','image'),
    f('video','Video','string','Paste a YouTube link. Big video files should not be uploaded to GitHub.')]},
- {id:'photos',label:'Photography',list:true,item:'photo',fields:[
-   f('image','Photo','image'),f('title','Title'),
+ {id:'photos',label:'Photography',list:true,item:'shoot',desc:'One item is one shoot: a cover photo for the box on the website, and the whole set that opens when a visitor clicks it.',fields:[
+   f('image','Cover photo','image','Shown in the box on the website. The box is wider than it is tall, so a wide photo fits best.',{pos:'50% 14%'}),
+   f('photos','All photos from this shoot','images','These open when a visitor clicks the box. You can choose many JPG photos at once. Add the cover photo here too if you want it in the set.'),
+   f('title','Title'),
    f('category','Category','select','',{o:['Weddings','Portraits','Fashion','Events','Products'].map(v=>[v,v])}),
    f('alt','What the photo shows','string','For blind visitors and Google. Example: A couple holding hands at sunset'),
    f('description','Story behind the photo','text'),f('client','Client'),f('location','Location'),
@@ -257,31 +266,68 @@ function input(fd,get,set){
   if(fd.t==='select'){const s=el('select',{class:'field',id});fd.o.forEach(([v,l])=>s.append(el('option',{value:v},l)));s.value=get()??fd.o[0][0];if(get()==null)set(s.value);s.onchange=()=>{set(s.value);changed()};return[id,s]}
   if(fd.t==='boolean'){const c=el('input',{type:'checkbox',id});c.checked=!!get();c.onchange=()=>{set(c.checked);changed()};return[id,el('label',{class:'switch',for:id},c,fd.l)]}
   if(fd.t==='image')return[id,imageInput(id,fd,get,set)];
+  if(fd.t==='images')return[id,imagesInput(id,get,set)];
   const i=el('input',{class:'field',id,type:'text'});i.value=get()??'';i.oninput=()=>{set(i.value);changed()};return[id,i];
 }
 
+const TYPES='.jpg,.jpeg,.png,.webp';
+const mediaName=(fl,ext)=>'media/'+slug(fl.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.'+ext;
+async function putFile(name,blob){
+  const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
+  await api('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Upload '+name,content:b64,branch:REPO.branch})});
+}
+
+/* A whole set of photos: choose many at once, change the order, remove */
+const localPics={};
+/* A new photo is on GitHub straight away, but on the website only after 1 to 2 minutes */
+const rawPic=v=>'https://raw.githubusercontent.com/'+REPO.owner+'/'+REPO.name+'/'+REPO.branch+'/'+encodeURI(String(v).replace(/^\/+/,''));
+function imagesInput(id,get,set){
+  let own=get();if(!Array.isArray(own))own=own?[own]:[];
+  const list=()=>own,keep=()=>{set(own);changed()};
+  const grid=el('div',{class:'set'});
+  const file=el('input',{type:'file',accept:TYPES,multiple:'',id,style:'position:absolute;width:1px;height:1px;opacity:0'});
+  const pick=el('button',{type:'button',class:'btn sm',onclick:()=>file.click()});
+  const st=el('span',{class:'hint',style:'margin:8px 0 0',role:'status'});
+  const draw=()=>{grid.innerHTML='';const a=list();pick.textContent=a.length?'Add more photos':'Upload photos';
+    a.forEach((v,i)=>{
+      const mv=d=>{[a[i],a[i+d]]=[a[i+d],a[i]];keep();draw();const c=grid.children[i+d];(c.querySelector(d<0?'.mL:not(:disabled)':'.mR:not(:disabled)')||c.querySelector('button:not(:disabled)')).focus()};
+      const n='photo '+(i+1),src=localPics[v]||(/^(data:|https?:)/.test(v)?v:'../'+String(v).replace(/^\/+/,''));
+      const L=el('button',{type:'button',class:'mL','aria-label':'Move '+n+' earlier',onclick:()=>mv(-1)},'←');L.disabled=i===0;
+      const R=el('button',{type:'button',class:'mR','aria-label':'Move '+n+' later',onclick:()=>mv(1)},'→');R.disabled=i===a.length-1;
+      const X=el('button',{type:'button',class:'x','aria-label':'Remove '+n,onclick:()=>{a.splice(i,1);keep();draw();pick.focus()}},'Remove');
+      grid.append(el('figure',{},el('img',{src,alt:'Photo '+(i+1),loading:'lazy',onerror:e=>{e.target.onerror=null;e.target.src=rawPic(v)}}),el('figcaption',{},L,X,R)))})};
+  file.onchange=async()=>{const fs=[...file.files];if(!fs.length)return;pick.disabled=true;dirty=true;const bad=[],lost=[];let ok=0;
+    for(const[k,fl]of fs.entries()){st.textContent='Uploading photo '+(k+1)+' of '+fs.length+'…';
+      try{const{blob,ext}=await shrink(fl,1600);const name=mediaName(fl,ext);await putFile(name,blob);localPics[name]=URL.createObjectURL(blob);list().push(name);ok++;keep();draw()}
+      catch(e){(e.message==='not an image'?bad:lost).push(fl.name)}}
+    st.textContent=[ok?ok+(ok===1?' photo':' photos')+' uploaded. Press Save changes to use '+(ok===1?'it.':'them.'):'',
+      bad.length?"Can't use "+bad.join(', ')+'. Save as JPG first.':'',lost.length?"Couldn't upload "+lost.join(', ')+'. Check your connection and choose '+(lost.length===1?'it':'them')+' again.':''].filter(Boolean).join(' ');
+    pick.disabled=false;file.value=''};
+  draw();return el('div',{},grid,pick,file,st);
+}
+
 function imageInput(id,fd,get,set){
-  const pv=el('div',{class:'pv','aria-hidden':'true'});
+  const pv=el('div',{class:'pv','aria-hidden':'true'});if(fd.pos)pv.style.backgroundPosition=fd.pos;
   const show=src=>{pv.style.backgroundImage=src?`url("${src}")`:'';pv.textContent=src?'':'No image'};
   const v=get();show(v?(/^(data:|https?:)/.test(v)?v:'../'+v.replace(/^\/+/,'')):'');
-  const file=el('input',{type:'file',accept:'image/*',id,class:'sr',style:'position:absolute;width:1px;height:1px;opacity:0'});
+  if(v&&!/^(data:|https?:)/.test(v)){const t=new Image();t.onerror=()=>{if(get()===v)show(rawPic(v))};t.src='../'+v.replace(/^\/+/,'')}
+  const file=el('input',{type:'file',accept:TYPES,id,class:'sr',style:'position:absolute;width:1px;height:1px;opacity:0'});
   const pick=el('button',{type:'button',class:'btn sm',onclick:()=>file.click()},v?'Replace photo':'Upload photo');
   const rm=el('button',{type:'button',class:'btn sm danger',onclick:()=>{set('');show('');pick.textContent='Upload photo';rm.hidden=true;changed()}},'Remove photo');rm.hidden=!v;
   const st=el('span',{class:'hint',style:'margin:0'});
   file.onchange=async()=>{const fl=file.files[0];if(!fl)return;pick.disabled=true;st.textContent='Uploading…';
-    try{const{blob,ext}=await shrink(fl);const name='media/'+slug(fl.name.replace(/\.[^.]+$/,''))+'-'+Date.now().toString(36)+'.'+ext;
-      const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob)});
-      await api('/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Upload '+name,content:b64,branch:REPO.branch})});
+    try{const{blob,ext}=await shrink(fl);const name=mediaName(fl,ext);
+      await putFile(name,blob);
       set(name);show(URL.createObjectURL(blob));pick.textContent='Replace photo';rm.hidden=false;st.textContent='Uploaded. Press Save changes to use it.';changed()}
-    catch(e){st.textContent="Couldn't upload this photo. Try again, or try a smaller JPG."}
+    catch(e){st.textContent=e.message==='not an image'?'This file type can\'t be used. Save it as a JPG and choose that file.':"Couldn't upload this photo. Check your connection and try again."}
     finally{pick.disabled=false;file.value=''}};
   return el('div',{class:'img'},pv,el('div',{},el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},pick,rm),st),file);
 }
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'photo';
 /* Resize to max 2000px and JPEG 85%, so the website stays fast */
-async function shrink(fl){
+async function shrink(fl,max=2000){
   const img=await createImageBitmap(fl).catch(()=>null);if(!img)throw new Error('not an image');
-  const k=Math.min(1,2000/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
+  const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
   const c=Object.assign(document.createElement('canvas'),{width:w,height:h});c.getContext('2d').drawImage(img,0,0,w,h);
   const png=fl.type==='image/png'&&fl.size<600000;
   const blob=await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.85));return{blob,ext:png?'png':'jpg'};
@@ -324,7 +370,7 @@ function listBlock(fd,arr,fields,label,noun){
       const toggle=()=>{const c=item.classList.toggle('closed');tog.textContent=c?'Edit':'Close';tog.setAttribute('aria-expanded',String(!c))};
       tog.onclick=e=>{e.stopPropagation();toggle()};item.querySelector('header').onclick=toggle;
       box.append(item)});
-    box.append(el('button',{type:'button',class:'btn sm',onclick:()=>{const o={};fields.forEach(x=>o[x.k]=x.list?[]:x.t==='boolean'?false:x.t==='select'?x.o[0][0]:'');arr().push(o);changed();draw(arr().length-1);box.querySelectorAll('.item')[arr().length-1].querySelector('.field')?.focus()}},'Add '+noun))};
+    box.append(el('button',{type:'button',class:'btn sm',onclick:()=>{const o={};fields.forEach(x=>o[x.k]=x.list||x.t==='images'?[]:x.t==='boolean'?false:x.t==='select'?x.o[0][0]:'');arr().push(o);changed();draw(arr().length-1);box.querySelectorAll('.item')[arr().length-1].querySelector('.field')?.focus()}},'Add '+noun))};
   draw();return wrap;
 }
 

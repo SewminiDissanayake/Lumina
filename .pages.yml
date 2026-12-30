@@ -160,8 +160,14 @@ content:
     list: true
     fields:
       - name: image
-        label: Photo
+        label: Cover photo
+        description: Shown in the box on the website. A wide photo fits best.
         type: image
+      - name: photos
+        label: All photos from this shoot
+        description: These open when a visitor clicks the box.
+        type: image
+        list: true
       - name: title
         label: Title
         type: string
