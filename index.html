@@ -512,6 +512,11 @@ setTimeout(end,3500);l.addEventListener('click',end)});
 .pv-stage{grid-row:1;display:grid;place-items:center;padding:clamp(16px,3vw,40px);min-height:0;touch-action:pan-y}
 .pv-stage img{max-width:100%;max-height:calc(100svh - 170px);object-fit:contain;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
 .pv-stage{position:relative}.pv-ar{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,192,113,.45);background:rgba(11,5,6,.72);color:#f3d58a;cursor:pointer;z-index:1}.pv-ar.l{left:14px}.pv-ar.r{right:14px}.pv-ar:hover{border-color:#f3d58a}.pv-ar[hidden],.pv-thumbs[hidden]{display:none}
+.pv-c{position:absolute;left:clamp(16px,3vw,40px);top:20px;z-index:2;padding:6px 14px;border-radius:99px;background:rgba(11,5,6,.78);border:1px solid rgba(232,192,113,.35);color:#f3d58a;font-size:14px;font-weight:600}.pv-c[hidden],.pv-q[hidden]{display:none}
+.pv-q{margin:18px 0 22px;padding:0;position:relative}.pv-q::before{content:"\201C";display:block;height:42px;font:italic 400 92px/1 "Instrument Serif",Georgia,serif;color:#d4a24c}
+.pv-q blockquote{margin:0;font:italic 400 clamp(25px,2.1vw,30px)/1.25 "Instrument Serif",Georgia,"Noto Serif Sinhala","Iskoola Pota",serif;color:#f6dc96;text-wrap:balance;white-space:pre-line;overflow-wrap:anywhere}.pv-q.long blockquote{font-size:21px;line-height:1.35}
+.pv-q figcaption{margin-top:10px;font-size:14px;color:#cdb9a8}.pv-q figcaption:empty{display:none}
+@media(max-width:860px){#phView .pv.more .pv-stage img{max-height:48svh}.pv.more .pv-stage{padding-bottom:14px}.pv-q{margin:8px 0 20px}}
 .pv-info{grid-row:1/3;grid-column:2;border-left:1px solid rgba(232,192,113,.18);padding:clamp(20px,3vw,32px);overflow:auto;background:#110709}
 .pv-info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:20px 0 0;font-size:14px}
 .pv-info dt{color:#b8a398}.pv-info dd{margin:0;color:#f5ede3}
@@ -535,11 +540,12 @@ setTimeout(end,3500);l.addEventListener('click',end)});
   </div>
   <dialog id="phView" aria-labelledby="pvT">
     <div class="pv">
-      <div class="pv-stage" id="pvStage"><button type="button" class="pv-ar l" id="pvL" aria-label="Show previous photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img id="pvImg" alt="" draggable="false"><button type="button" class="pv-ar r" id="pvR" aria-label="Show next photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="pv-stage" id="pvStage"><button type="button" class="pv-ar l" id="pvL" aria-label="Show previous photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pv-c" id="pvC" aria-hidden="true"></span><img id="pvImg" alt="" draggable="false"><button type="button" class="pv-ar r" id="pvR" aria-label="Show next photo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="pv-thumbs" id="pvThumbs" aria-label="All photos from this shoot"></div>
       <aside class="pv-info">
         <div class="flex justify-between items-start gap-3"><p id="pvK" class="text-[13px] text-[#cdb9a8] m-0"></p><button class="btn btn-red" id="pvX">Close</button></div>
         <h3 id="pvT" class="wide gold text-[clamp(24px,2.6vw,32px)] mt-2 mb-3"></h3>
+        <figure id="pvQ" class="pv-q" hidden><blockquote></blockquote><figcaption></figcaption></figure>
         <p id="pvD" class="text-[#e9dccb] text-[15px] leading-relaxed m-0"></p>
         <dl id="pvDl"></dl>
         <div class="flex flex-wrap gap-2 mt-6"><button class="btn !text-[#f5ede3]" id="pvPrev">Previous shoot</button><button class="btn !text-[#f5ede3]" id="pvNext">Next shoot</button></div>
@@ -1065,7 +1071,7 @@ if(/^#film-/.test(location.hash)){const i=WORK.findIndex(w=>'#'+slug(w)===locati
    desc = 1-3 sentences about the shot; the rest are the details shown beside it. Leave src empty to show a sample. */
 const CATS=['Weddings','Portraits','Fashion','Events','Products'];
 const setList=a=>(Array.isArray(a)?a:a?[a]:[]).map(x=>md(x&&x.image||(typeof x==='string'?x:''))).filter(Boolean);
-const PHOTOS=C.photos?.filter(p=>p&&p.title).map(p=>({src:md(p.image)||setList(p.photos)[0]||'',set:setList(p.photos),cat:p.category||'Portraits',title:p.title,alt:p.alt||p.title,desc:p.description||'',client:p.client||'',location:p.location||'',date:p.date||'',camera:p.camera||'',lens:p.lens||'',settings:p.settings||''}))||[
+const PHOTOS=C.photos?.filter(p=>p&&p.title).map(p=>({src:md(p.image)||setList(p.photos)[0]||'',set:setList(p.photos),quote:String(p.quote||'').trim().replace(/^["“]([^"“”]*)["”]$/,'$1').trim(),by:String(p.quote_by||'').trim(),cat:p.category||'Portraits',title:p.title,alt:p.alt||p.title,desc:p.description||'',client:p.client||'',location:p.location||'',date:p.date||'',camera:p.camera||'',lens:p.lens||'',settings:p.settings||''}))||[
  {src:'',cat:'Weddings',title:'Golden hour vows',alt:'A couple holding hands at sunset',desc:'We waited for the sun to drop behind the hills so the couple would stand as a clean silhouette. No flash, just the last light of the day.',client:'Private wedding',location:'Kandy',date:'March 2026',camera:'Full-frame mirrorless',lens:'85mm f/1.4',settings:'f/2.0  1/800s  ISO 100'},
  {src:'',cat:'Portraits',title:'Window light',alt:'A side-lit studio portrait',desc:'A single large window as the key light and a black flag on the other side to keep the shadows deep and the mood quiet.',client:'Personal portrait',location:'Studio',date:'January 2026',camera:'Full-frame mirrorless',lens:'50mm f/1.2',settings:'f/2.2  1/200s  ISO 200'},
  {src:'',cat:'Fashion',title:'Studio lookbook',alt:'A model in a long dress under studio light',desc:'One hard light from above and a gold reflector at the hem, so the dress reads as one clean shape against the red backdrop.',client:'Clothing label',location:'Studio',date:'February 2026',camera:'Full-frame mirrorless',lens:'70-200mm f/2.8',settings:'f/5.6  1/160s  ISO 100'},
@@ -1134,11 +1140,14 @@ const setOf=i=>{const a=PHOTOS[i].set||[];return a.length?a:[phShots[i].url]};
 function pvShow(k){const i=phList[phAt],p=PHOTOS[i],S=setOf(i),n=S.length;pvAt=k;
   $('pvImg').src=S[k];$('pvImg').alt=p.alt+(n>1?`, photo ${k+1} of ${n}`:'');
   $('pvN').textContent=(n>1?`Photo ${k+1} of ${n}. `:'')+`Shoot ${phAt+1} of ${phList.length}${phCat==='All'?'':' in '+phCat}`;
+  $('pvC').textContent=`Photo ${k+1} of ${n}`;$('pvC').hidden=n<2;
   const box=$('pvThumbs');[...box.children].forEach((t,j)=>t.setAttribute('aria-current',j===k));
   const c=box.children[k];if(c)box.scrollLeft=c.offsetLeft-box.offsetLeft-(box.clientWidth-c.clientWidth)/2;
   if(k+1<n)new Image().src=S[k+1]}
 function pvProj(k,last){phAt=(k+phList.length)%phList.length;const i=phList[phAt],p=PHOTOS[i],S=setOf(i),one=S.length<2;
   $('pvT').textContent=p.title;$('pvK').textContent=p.cat;$('pvD').textContent=p.desc||'';
+  pv.firstElementChild.classList.toggle('more',!one||!!p.quote);
+  const q=$('pvQ');q.hidden=!p.quote;q.classList.toggle('long',(p.quote||'').length>140);q.children[0].textContent=p.quote||'';q.children[1].textContent=p.by||'';
   $('pvDl').innerHTML=[['Client',p.client],['Location',p.location],['Date',p.date],['Camera',p.camera],['Lens',p.lens],['Settings',p.settings]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd${k==='Settings'?' class="set"':''}>${esc(v)}</dd>`).join('');
   if(one&&pv.open&&document.activeElement.closest('.pv-ar,.pv-th'))$('pvNext').focus();
   $('pvThumbs').hidden=$('pvL').hidden=$('pvR').hidden=one;

@@ -168,6 +168,13 @@ content:
         description: These open when a visitor clicks the box.
         type: image
         list: true
+      - name: quote
+        label: Quote
+        description: Optional. Shown in large letters when the shoot is opened.
+        type: text
+      - name: quote_by
+        label: Who said it
+        type: string
       - name: title
         label: Title
         type: string
