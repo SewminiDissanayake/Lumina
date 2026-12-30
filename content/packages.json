@@ -23,17 +23,6 @@
     "featured": false
   },
   {
-    "name": "Commercial",
-    "for": "Brands, products and campaigns",
-    "includes": [
-      "Concept and shot list",
-      "Studio or location shoot",
-      "Edited film and stills for social"
-    ],
-    "price": "",
-    "featured": false
-  },
-  {
     "name": "Drone",
     "for": "Hotels, land, events and tourism",
     "includes": [
@@ -43,5 +32,16 @@
     ],
     "price": "",
     "featured": true
+  },
+  {
+    "name": "Commercial",
+    "for": "Brands, products and campaigns",
+    "includes": [
+      "Concept and shot list",
+      "Studio or location shoot",
+      "Edited film and stills for social"
+    ],
+    "price": "",
+    "featured": false
   }
 ]
