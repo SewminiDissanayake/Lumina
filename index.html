@@ -501,7 +501,7 @@ setTimeout(end,3500);l.addEventListener('click',end)});
 .ph-img{position:relative;display:block;overflow:hidden;border-radius:4px;background:var(--bg2);aspect-ratio:var(--ar);border:1px solid var(--line)}
 .ph-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 300ms ease-out,transform 300ms cubic-bezier(.16,1,.3,1)}
 .ph-n{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:99px;background:rgba(11,5,6,.74);color:#f3d58a;font-size:13px;font-weight:600}.ph-grid.list .ph-n{top:auto;bottom:16px;left:4px;font-size:11px;padding:1px 7px}
-.ph-img img.ok{opacity:1}.ph-img img.real{object-position:50% 14%}
+.ph-img img.ok{opacity:1}.ph-img img{object-position:50% 25%}.ph-img img.real{object-position:50% 14%}
 .ph-card:hover .ph-img img,.ph-card:focus-visible .ph-img img{transform:scale(1.03)}
 .ph-card .t{display:block;margin-top:10px;font:600 18px/1.25 Cinzel,Georgia,serif;color:var(--ink)}
 .ph-card .m{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
@@ -557,7 +557,7 @@ setTimeout(end,3500);l.addEventListener('click',end)});
       <div class="ph-view" role="group" aria-label="Layout"><button type="button" id="phGridBtn" aria-pressed="true" aria-label="Show as grid" data-tip="Grid"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M2 2h6v6H2zM10 2h6v6h-6zM2 10h6v6H2zM10 10h6v6h-6z"/></svg></button><button type="button" id="phListBtn" aria-pressed="false" aria-label="Show as list" data-tip="List"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div>
     <div class="ph-grid" id="phGrid" role="tabpanel" aria-labelledby="phTab-All"></div>
     <div class="text-center mt-8"><button type="button" class="btn" id="phMore" hidden>View all photos <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <p id="phNote" class="text-[13px] text-mute mt-2">Drawings and their details are samples. Real shoots are being added.</p>
+    <p id="phNote" class="text-[13px] text-mute mt-2">Photos, stories and details marked "Sample" are examples. Real shoots are being added.</p>
   </div>
   <dialog id="phView" aria-labelledby="pvT" data-lenis-prevent>
     <div class="lb-bar"><p id="pvK"></p><button class="btn btn-red" id="pvX">Close</button></div>
@@ -1128,9 +1128,31 @@ const samplePrint=(p,i)=>{const id=p.cat.toLowerCase()+'-'+i;if(SAMPLES.includes
     g.globalAlpha=.25;g.scale(1,-1);g.translate(0,-H*1.44);g.fill();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#d4a24c';g.fillRect(bx-bw*.2,bt-H*.05,bw*.4,H*.05)}
   const im=g.getImageData(0,0,W,H),d=im.data;for(let k=0;k<d.length;k+=4){const n=(Math.random()-.5)*10;d[k]+=n;d[k+1]+=n;d[k+2]+=n}g.putImageData(im,0,0);
   return {url:c.toDataURL('image/jpeg',.86),ar:`${W}/${H}`}};
-PHOTOS.forEach(p=>{if(!p.src)return;const d=PH_SAMPLE.find(x=>x.desc===p.desc||x.title===p.title||x.alt===p.alt);if(!d)return;const story=p.desc===d.desc;
-  for(const k of ['desc','client','date','camera','lens','settings'])if(p[k]===d[k])p[k]='';if(story&&p.location===d.location)p.location='';if(p.alt===d.alt)p.alt=p.title});
-const phShots=PHOTOS.map((p,i)=>p.src?{url:p.src,ar:'4/5'}:samplePrint(p,i));
+PHOTOS.forEach(p=>{const d=PH_SAMPLE.find(x=>x.desc===p.desc||x.title===p.title||x.alt===p.alt);if(!d)return;const story=p.desc===d.desc;
+  for(const k of ['desc','client','date','camera','lens','settings'])if(p[k]===d[k])p[k]='';if(p.src&&story&&p.location===d.location)p.location='';if(p.alt===d.alt)p.alt=p.title;if(!p.src&&!p.desc)p.desc='The story of this shoot will go here.'});
+/* sample lookbooks: shown only while a shoot has no photos of its own, always marked "sample" */
+const LOOKS=[
+ ["Weddings", "Golden hour vows", "couple1-1300x870", "couple1-lace-1074x1251", "couple1-veil-724x907", "couple2-1164x864", "couple1-faces-1300x910"],
+ ["Weddings", "First dance", "couple2-1164x864", "couple2-tall-675x864", "couple1-faces-1300x910", "couple2-jewel-512x363", "couple1-1300x870"],
+ ["Weddings", "Veil", "couple1-lace-1074x1251", "couple1-veil-724x907", "couple1-1300x870", "couple2-jewel-512x363", "couple2-tall-675x864"],
+ ["Portraits", "Window light", "saree-1300x789", "saree-tall-773x977", "saree-jewel-435x352", "bw-tall-718x868", "elder-1300x789"],
+ ["Portraits", "Rim light", "elder-1300x789", "elder-tall-805x977", "saree-tall-773x977", "saree-1300x789", "bw-1088x868"],
+ ["Portraits", "Low key", "bw-1088x868", "bw-tall-718x868", "bw-ear-457x416", "saree-1300x789", "elder-tall-805x977"],
+ ["Fashion", "Red room", "reddress-1144x908", "reddress-tall-595x745", "reddress-silk-709x581", "gown-1117x1300", "gown-half-880x808"],
+ ["Fashion", "Studio lookbook", "gown-1117x1300", "gown-half-880x808", "gown-silk-1021x917", "reddress-tall-595x745", "reddress-1144x908"],
+ ["Events", "Festival night", "concert-1088x908", "guitar-tall-648x829", "concert-crowd-652x527", "singer-1300x789", "concert-wide-1088x472"],
+ ["Events", "Stage lights", "guitar-1116x864", "guitar-tall-648x829", "guitar-hands-625x380", "singer-1300x789", "concert-wide-1088x472"],
+ ["Products", "Amber bottle", "perfume2-1120x864", "perfume2-tall-627x829", "perfume2-glass-493x380", "perfume1-1144x868", "perfume1-light-435x625"],
+ ["Products", "Still life", "perfume1-1144x868", "perfume1-tall-618x799", "perfume1-light-435x625", "perfume2-1120x864", "perfume2-glass-493x380"]];
+const lookUrl=n=>`samples/look-${n}.webp`;
+const STUDIO=["studio-close-626x720", "studio-wide-1300x858", "studio-tall-839x1180"];
+PHOTOS.forEach((p,i)=>{p.look=[];if(p.set.length)return;
+  if(p.src){if(/dsc03161/.test(p.src))p.look=[p.src,...STUDIO.map(lookUrl)];return}
+  const own=LOOKS.filter(l=>l[0]===p.cat),l=own.find(l=>l[1]===p.title)||own[i%(own.length||1)];if(l)p.look=l.slice(2).map(lookUrl)});
+const isSample=p=>!p.src||p.look.length>0;
+/* his own cover is never called a sample */
+const sampleTag=p=>{const n=p.look.length-(p.src?1:0);return n>1?n+' sample photos':'Sample'};
+const phShots=PHOTOS.map((p,i)=>p.src?{url:p.src,ar:'4/5'}:p.look[0]?{url:p.look[0],ar:p.look[0].match(/(\d+)x(\d+)\.webp$/).slice(1).join('/')}:samplePrint(p,i));
 let phCat='All',phList=[],phAt=0,phTrig=null,phAllOpen=false;
 const counts={All:PHOTOS.length};CATS.forEach(c=>counts[c]=PHOTOS.filter(p=>p.cat===c).length);
 $('phTabs').innerHTML=['All',...CATS.filter(c=>counts[c])].map(c=>`<button class="ph-tab" role="tab" id="phTab-${c}" aria-selected="${c==='All'}" tabindex="${c==='All'?0:-1}" data-c="${c}">${c==='All'?'All work':c}<small>${counts[c]}</small></button>`).join('');
@@ -1138,10 +1160,10 @@ function phRender(){
   const all=PHOTOS.map((p,i)=>i).filter(i=>phCat==='All'||PHOTOS[i].cat===phCat);
   phList=all;const shown=(phCat==='All'&&!phAllOpen&&all.length>7)?all.slice(0,7):all;$('phMore').hidden=shown.length===all.length;
   $('phGrid').setAttribute('aria-labelledby','phTab-'+phCat);
-  $('phGrid').innerHTML=shown.map(i=>{const p=PHOTOS[i],s=phShots[i];return `<button class="ph-card" data-i="${i}" aria-label="Open ${esc(p.title)}, ${esc(p.cat)}, ${esc(p.location)}"><span class="ph-img" style="--ar:${s.ar}"><img src="${s.url}" alt="${esc(p.alt)}" loading="lazy" decoding="async"${p.src?' class="real"':''}></span><span class="ph-cap"><span class="m">${esc(p.cat)}${p.location?' / '+esc(p.location):''}</span><span class="t">${esc(p.title)}</span></span>${(p.set||[]).length>1?`<span class="ph-n">${p.set.length} photos</span>`:""}<span class="ph-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('');
+  $('phGrid').innerHTML=shown.map(i=>{const p=PHOTOS[i],s=phShots[i];return `<button class="ph-card" data-i="${i}" aria-label="Open ${esc(p.title)}, ${esc(p.cat)}, ${esc(p.location)}"><span class="ph-img" style="--ar:${s.ar}"><img src="${s.url}" alt="${esc(p.alt)}" loading="lazy" decoding="async"${p.src?' class="real"':''}></span><span class="ph-cap"><span class="m">${esc(p.cat)}${p.location?' / '+esc(p.location):''}</span><span class="t">${esc(p.title)}</span></span>${isSample(p)?`<span class="ph-n">${sampleTag(p)}</span>`:p.set.length>1?`<span class="ph-n">${p.set.length} photos</span>`:""}<span class="ph-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('');
   $('phGrid').querySelectorAll('img').forEach(im=>{const f=()=>im.classList.add('ok');if(im.complete)f();else{im.addEventListener('load',f,{once:true});im.addEventListener('error',f,{once:true})}});
 }
-if(PHOTOS.length&&PHOTOS.every(p=>p.src))$('phNote')?.remove();
+if(PHOTOS.length&&PHOTOS.every(p=>!isSample(p)))$('phNote')?.remove();
 $('phMore').onclick=()=>{phAllOpen=true;const n=$('phGrid').children.length;phRender();$('phGrid').children[n]?.focus()};
 {const setV=l=>{$('phGrid').classList.toggle('list',l);$('phGridBtn').setAttribute('aria-pressed',!l);$('phListBtn').setAttribute('aria-pressed',l);try{localStorage.setItem('lumina-ph-view',l?'list':'grid')}catch(e){}};
  $('phGridBtn').onclick=()=>setV(false);$('phListBtn').onclick=()=>setV(true);try{if(localStorage.getItem('lumina-ph-view')==='list')setV(true)}catch(e){}}
@@ -1154,7 +1176,7 @@ for(const [id,l] of [['photos',PHOTOS],['work',WORK]])if(!l.length){$(id).hidden
 const pv=$('phView');
 /* one shoot = one cover on the page; inside, a lookbook of the whole set */
 let pvAt=0,lbW=0,lbRun=0;const lbMore=$('lbMore'),lbAr={},big=$('pvStage');
-const setOf=i=>{const a=PHOTOS[i].set||[];return a.length?a:[phShots[i].url]};
+const setOf=i=>{const p=PHOTOS[i];return p.set.length?p.set:p.look.length?p.look:[phShots[i].url]};
 /* the shape of each photo: the admin writes it in the file name (…-1067x1600.jpg); older files are measured */
 const shape=u=>lbAr[u]||(lbAr[u]=new Promise(ok=>{const m=u.match(/-(\d{2,5})x(\d{2,5})\.\w+$/);if(m)return ok(m[1]/m[2]);
   const im=new Image(),end=Date.now()+6000;im.src=u;(function look(){if(im.naturalWidth)ok(im.naturalWidth/im.naturalHeight);else if(Date.now()>end)ok(.8);else setTimeout(look,40)})()}));
@@ -1180,14 +1202,14 @@ async function lbLay(){const run=++lbRun,i=phList[phAt],p=PHOTOS[i],S=setOf(i),n
   $('phView').querySelectorAll('.lb-ph img').forEach(im=>{const ok=()=>im.classList.add('ok');im.complete?ok():(im.onload=im.onerror=ok)})}
 function pvProj(k){phAt=(k+phList.length)%phList.length;const i=phList[phAt],p=PHOTOS[i],n=setOf(i).length,w=p.title.trim().split(/\s+/),end=w.pop();
   $('pvT').innerHTML=(w.length?esc(w.join(' '))+' ':'')+`<span class="acc">${esc(end)}</span>`;
-  $('pvK').textContent=p.cat+(p.src?'':', sample')+(n>1?`, ${n} photos`:'');$('pvD').textContent=p.desc||'';
-  const q=$('pvQ');q.hidden=!p.quote;q.classList.toggle('long',(p.quote||'').length>140);q.children[0].textContent=p.quote||'';q.children[1].textContent=p.by||'';
-  $('pvDl').innerHTML=[['Client',p.client],['Location',p.location],['Date',p.date],['Camera',p.camera],['Lens',p.lens],['Settings',p.settings]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd${k==='Settings'?' class="set"':''}>${esc(v)}</dd>`).join('');
+  $('pvK').textContent=p.cat+(isSample(p)?', '+sampleTag(p).toLowerCase():n>1?`, ${n} photos`:'');$('pvD').textContent=p.desc||'';
+  const q=$('pvQ');const sq=!p.quote&&isSample(p);q.hidden=!p.quote&&!sq;q.classList.toggle('long',(p.quote||'').length>140);q.children[0].textContent=p.quote||(sq?'A line about this shoot will go here.':'');q.children[1].textContent=sq?'Sample quote':p.by||'';
+  $('pvDl').innerHTML=(!p.src?'<dt>Note</dt><dd>Sample photos, story and details</dd>':'')+[['Client',p.client],['Location',p.location],['Date',p.date],['Camera',p.camera],['Lens',p.lens],['Settings',p.settings]].filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd${k==='Settings'?' class="set"':''}>${esc(v)}</dd>`).join('');
   $('pvN').textContent=`Shoot ${phAt+1} of ${phList.length}${phCat==='All'?'':' in '+phCat}`;
   document.querySelector('.lb').append(lbMore);$('lbRows').innerHTML='';$('lbTop').querySelector('.lb-ph')?.remove();pv.scrollTop=0;return lbLay()}
 /* one photo, large */
 function pvShow(k){const p=PHOTOS[phList[phAt]],S=setOf(phList[phAt]),n=S.length;pvAt=(k+n)%n;big.hidden=false;
-  $('pvImg').src=S[pvAt];$('pvImg').alt=p.alt+(n>1?`, photo ${pvAt+1} of ${n}`:'');$('pvC').textContent=n>1?`Photo ${pvAt+1} of ${n}`:'';$('pvL').hidden=$('pvR').hidden=n<2;
+  $('pvImg').src=S[pvAt];$('pvImg').alt=p.alt+(n>1?`, photo ${pvAt+1} of ${n}`:'');{const sm=isSample(p)&&S[pvAt]!==p.src?', sample':'';$('pvC').textContent=n>1?`Photo ${pvAt+1} of ${n}${sm}`:sm?'Sample':''}$('pvL').hidden=$('pvR').hidden=n<2;
   if(n>1)new Image().src=S[(pvAt+1)%n]}
 const pvBack=()=>{big.hidden=true;const b=pv.querySelector(`.lb-ph[data-k="${pvAt}"]`);if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}};
 function pvOpen(i,from){phTrig=from;big.hidden=true;pv.showModal();pvProj(phList.indexOf(i));$('pvX').focus()}
