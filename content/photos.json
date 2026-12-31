@@ -111,17 +111,31 @@
     "settings": "f/1.8  1/250s  ISO 3200"
   },
   {
-    "image": "",
+    "image": "media/dsc00678-myc2zu7o.jpg",
     "category": "Portraits",
-    "title": "Rim light",
-    "alt": "A portrait with a warm rim light",
+    "title": "Kandy  Street",
+    "alt": "street photography",
     "description": "A warm light behind the subject outlines the hair and shoulders; a soft fill from the front keeps detail in the face.",
     "client": "Actor headshots",
     "location": "Studio",
     "date": "October 2025",
     "camera": "Full-frame mirrorless",
     "lens": "85mm f/1.4",
-    "settings": "f/2.8  1/200s  ISO 100"
+    "settings": "f/2.8  1/200s  ISO 100",
+    "photos": [
+      "media/dsc00678-myc2zl8j-1600x1067.jpg",
+      "media/dsc00805-myc302ob-1067x1600.jpg",
+      "media/dsc00840-myc30c44-1600x1067.jpg",
+      "media/dsc00833-myc31184-1067x1600.jpg",
+      "media/dsc00684-myc2znwy-1067x1600.jpg",
+      "media/dsc00719-myc2ztuo-1067x1600.jpg",
+      "media/dsc00777-myc3008l-1067x1600.jpg",
+      "media/dsc00721-myc2zwwv-1067x1600.jpg",
+      "media/dsc00834-myc309vc-1067x1600.jpg",
+      "media/dsc00695-myc2zqry-1067x1600.jpg",
+      "media/dsc00821-myc3057r-1600x1067.jpg",
+      "media/dsc00826-myc307h3-1600x1067.jpg"
+    ]
   },
   {
     "image": "",
