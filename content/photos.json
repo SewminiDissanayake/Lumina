@@ -79,17 +79,23 @@
     ]
   },
   {
-    "image": "",
-    "category": "Portraits",
-    "title": "Window light",
-    "alt": "A side-lit studio portrait",
+    "image": "media/02-myc21xtr.jpg",
+    "category": "Products",
+    "title": "Soul Coffee ☕",
+    "alt": "Awaken Your Soul with Soul Coffee",
     "description": "A single large window as the key light and a black flag on the other side to keep the shadows deep and the mood quiet.",
-    "client": "Personal portrait",
+    "client": "Product Photography",
     "location": "Studio",
     "date": "January 2026",
     "camera": "Full-frame mirrorless",
     "lens": "50mm f/1.2",
-    "settings": "f/2.2  1/200s  ISO 200"
+    "settings": "f/2.2  1/200s  ISO 200",
+    "photos": [
+      "media/01-myc2234g-1067x1600.jpg",
+      "media/02-myc225k7-1600x1067.jpg",
+      "media/03-myc227ur-1067x1600.jpg",
+      "media/04-myc22a2w-1600x1067.jpg"
+    ]
   },
   {
     "image": "",
