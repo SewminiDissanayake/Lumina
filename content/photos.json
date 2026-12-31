@@ -112,19 +112,6 @@
   },
   {
     "image": "",
-    "category": "Products",
-    "title": "Amber bottle",
-    "alt": "A glass bottle lit on a dark table",
-    "description": "A strip light behind diffusion draws the bright edge down the glass; the reflection is real, on a polished black acrylic sheet.",
-    "client": "Product launch",
-    "location": "Studio",
-    "date": "November 2025",
-    "camera": "Full-frame mirrorless",
-    "lens": "100mm macro f/2.8",
-    "settings": "f/11  1/125s  ISO 100"
-  },
-  {
-    "image": "",
     "category": "Weddings",
     "title": "First dance",
     "alt": "A couple dancing under string lights",
@@ -148,19 +135,6 @@
     "camera": "Full-frame mirrorless",
     "lens": "85mm f/1.4",
     "settings": "f/2.8  1/200s  ISO 100"
-  },
-  {
-    "image": "",
-    "category": "Events",
-    "title": "Stage lights",
-    "alt": "Stage lights over an audience",
-    "description": "Taken during the opening song, timed with the light cues so the beams cut cleanly across the hall.",
-    "client": "Concert",
-    "location": "Kandy",
-    "date": "August 2025",
-    "camera": "Full-frame mirrorless",
-    "lens": "24-70mm f/2.8",
-    "settings": "f/2.8  1/320s  ISO 2500"
   },
   {
     "image": "",
