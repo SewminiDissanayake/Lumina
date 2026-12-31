@@ -106,6 +106,19 @@
     ]
   },
   {
+    "image": "",
+    "category": "Events",
+    "title": "Festival night",
+    "alt": "A crowd under warm stage lights",
+    "description": "Shot from the side of the stage to catch the beams over the crowd. A fast lens kept the shutter quick enough to freeze the moment.",
+    "client": "Music festival",
+    "location": "Colombo",
+    "date": "December 2025",
+    "camera": "Full-frame mirrorless",
+    "lens": "35mm f/1.4",
+    "settings": "f/1.8  1/250s  ISO 3200"
+  },
+  {
     "image": "media/02-myc21xtr.jpg",
     "category": "Products",
     "title": "Soul Coffee ☕",
@@ -123,19 +136,6 @@
       "media/03-myc227ur-1067x1600.jpg",
       "media/04-myc22a2w-1600x1067.jpg"
     ]
-  },
-  {
-    "image": "",
-    "category": "Events",
-    "title": "Festival night",
-    "alt": "A crowd under warm stage lights",
-    "description": "Shot from the side of the stage to catch the beams over the crowd. A fast lens kept the shutter quick enough to freeze the moment.",
-    "client": "Music festival",
-    "location": "Colombo",
-    "date": "December 2025",
-    "camera": "Full-frame mirrorless",
-    "lens": "35mm f/1.4",
-    "settings": "f/1.8  1/250s  ISO 3200"
   },
   {
     "image": "",
