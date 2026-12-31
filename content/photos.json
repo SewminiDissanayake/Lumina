@@ -47,16 +47,33 @@
   },
   {
     "image": "media/dsc00161-myc1ah5s.jpg",
-    "category": "Weddings",
-    "title": "Golden hour vows",
-    "alt": "A couple holding hands at sunset",
+    "category": "Products",
+    "title": "Product Photography",
+    "alt": "",
     "description": "We waited for the sun to drop behind the hills so the couple would stand as a clean silhouette. No flash, just the last light of the day.",
-    "client": "Private wedding",
+    "client": "",
     "location": "Kandy",
     "date": "March 2026",
     "camera": "Full-frame mirrorless",
     "lens": "85mm f/1.4",
-    "settings": "f/2.0  1/800s  ISO 100"
+    "settings": "f/2.0  1/800s  ISO 100",
+    "photos": [
+      "media/dsc00149-myc1ed1q-1600x1067.jpg",
+      "media/dsc00040-myc1dz3k-1600x1067.jpg",
+      "media/dsc00133-myc1e9i1-1600x1067.jpg",
+      "media/dsc00400-myc1elby-1067x1600.jpg",
+      "media/dsc00144-myc1ebbr-1600x1067.jpg",
+      "media/dsc00016-myc1duxu-1600x1067.jpg",
+      "media/dsc00033-myc1dwxf-1600x1067.jpg",
+      "media/dsc00060-myc1e3el-1600x1067.jpg",
+      "media/dsc00306-myc1ejct-1067x1600.jpg",
+      "media/dsc00050-myc1e0y8-1600x1067.jpg",
+      "media/dsc00083-myc1e5jz-1600x1067.jpg",
+      "media/dsc00122-myc1e7au-1600x1067.jpg",
+      "media/dsc00161-myc1eemx-1600x1067.jpg",
+      "media/dsc00216-myc1eg5o-1067x1600.jpg",
+      "media/dsc00272-myc1ei15-1067x1600.jpg"
+    ]
   },
   {
     "image": "",
