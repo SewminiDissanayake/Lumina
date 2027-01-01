@@ -106,7 +106,7 @@
     ]
   },
   {
-    "image": "",
+    "image": "media/image-01-myd8yjdx.jpg",
     "category": "Events",
     "title": "Festival night",
     "alt": "A crowd under warm stage lights",
@@ -116,7 +116,10 @@
     "date": "December 2025",
     "camera": "Full-frame mirrorless",
     "lens": "35mm f/1.4",
-    "settings": "f/1.8  1/250s  ISO 3200"
+    "settings": "f/1.8  1/250s  ISO 3200",
+    "photos": [
+      "media/image-01-myd8z4o3-1280x1600.jpg"
+    ]
   },
   {
     "image": "media/02-myc21xtr.jpg",
